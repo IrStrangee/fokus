@@ -1,0 +1,38 @@
+// Kumpulan kalimat motivasi. type: 'islami' atau 'tokoh'
+const QUOTES = [
+  // ===== Islami =====
+  { type: 'islami', text: 'Sesungguhnya Allah tidak mengubah keadaan suatu kaum sampai mereka mengubah keadaan yang ada pada diri mereka sendiri.', by: 'QS. Ar-Ra\'d: 11' },
+  { type: 'islami', text: 'Maka sesungguhnya bersama kesulitan ada kemudahan. Sesungguhnya bersama kesulitan ada kemudahan.', by: 'QS. Al-Insyirah: 5–6' },
+  { type: 'islami', text: 'Allah tidak membebani seseorang melainkan sesuai dengan kesanggupannya.', by: 'QS. Al-Baqarah: 286' },
+  { type: 'islami', text: 'Wahai hamba-hamba-Ku yang melampaui batas terhadap diri mereka sendiri, janganlah kamu berputus asa dari rahmat Allah. Sesungguhnya Allah mengampuni dosa-dosa semuanya.', by: 'QS. Az-Zumar: 53' },
+  { type: 'islami', text: 'Dan orang-orang yang bersungguh-sungguh di jalan Kami, benar-benar akan Kami tunjukkan kepada mereka jalan-jalan Kami.', by: 'QS. Al-\'Ankabut: 69' },
+  { type: 'islami', text: 'Dan mohonlah pertolongan (kepada Allah) dengan sabar dan salat.', by: 'QS. Al-Baqarah: 45' },
+  { type: 'islami', text: 'Ingatlah, hanya dengan mengingat Allah hati menjadi tenteram.', by: 'QS. Ar-Ra\'d: 28' },
+  { type: 'islami', text: 'Amalan yang paling dicintai Allah adalah yang paling terus-menerus dikerjakan, meskipun sedikit.', by: 'HR. Bukhari & Muslim' },
+  { type: 'islami', text: 'Orang kuat bukanlah yang menang bergulat, tetapi orang kuat adalah yang mampu menguasai dirinya ketika marah.', by: 'HR. Bukhari & Muslim' },
+  { type: 'islami', text: 'Setiap anak Adam pasti berbuat salah, dan sebaik-baik orang yang berbuat salah adalah yang bertaubat.', by: 'HR. Tirmidzi' },
+  { type: 'islami', text: 'Bersemangatlah terhadap apa yang bermanfaat bagimu, mintalah pertolongan kepada Allah, dan jangan lemah.', by: 'HR. Muslim' },
+
+  // ===== Tokoh =====
+  { type: 'tokoh', text: 'Hanya orang yang disiplin yang benar-benar bebas. Kalau kamu tidak disiplin, kamu jadi budak suasana hati dan hawa nafsumu.', by: 'Eliud Kipchoge, pelari maraton' },
+  { type: 'tokoh', text: 'Disiplin adalah kebebasan.', by: 'Jocko Willink, mantan Navy SEAL' },
+  { type: 'tokoh', text: 'Kamu tidak naik ke level target-targetmu. Kamu jatuh ke level sistem yang kamu punya.', by: 'James Clear, Atomic Habits' },
+  { type: 'tokoh', text: 'Setiap tindakan yang kamu lakukan adalah satu suara untuk menjadi orang yang kamu inginkan.', by: 'James Clear, Atomic Habits' },
+  { type: 'tokoh', text: 'Disiplin adalah jembatan antara tujuan dan pencapaian.', by: 'Jim Rohn' },
+  { type: 'tokoh', text: 'Saya benci setiap menit latihan, tapi saya bilang: jangan menyerah. Menderitalah sekarang, lalu jalani sisa hidupmu sebagai juara.', by: 'Muhammad Ali' },
+  { type: 'tokoh', text: 'Saya gagal berkali-kali dalam hidup saya. Dan itulah kenapa saya berhasil.', by: 'Michael Jordan' },
+  { type: 'tokoh', text: 'Bukan soal apakah kamu jatuh, tapi apakah kamu bangkit lagi.', by: 'Vince Lombardi, pelatih NFL legendaris' },
+  { type: 'tokoh', text: 'Tidak ada orang yang bebas jika ia tidak menguasai dirinya sendiri.', by: 'Epictetus' },
+  { type: 'tokoh', text: 'Orang yang paling berkuasa adalah orang yang menguasai dirinya sendiri.', by: 'Seneca' },
+  { type: 'tokoh', text: 'Kemenangan pertama dan terbaik adalah menaklukkan diri sendiri.', by: 'Plato' },
+  { type: 'tokoh', text: 'Menguasai orang lain itu kekuatan. Menguasai diri sendiri itu kekuatan sejati.', by: 'Lao Tzu' },
+  { type: 'tokoh', text: 'Kalau hidup sekadar hidup, babi di hutan juga hidup. Kalau bekerja sekadar bekerja, kera juga bekerja.', by: 'Buya Hamka' },
+  { type: 'tokoh', text: 'Bakat tanpa kerja keras bukan apa-apa.', by: 'Cristiano Ronaldo' },
+  { type: 'tokoh', text: 'Kita adalah apa yang kita lakukan berulang-ulang. Maka keunggulan bukanlah tindakan, melainkan kebiasaan.', by: 'Will Durant' },
+  { type: 'tokoh', text: 'Gantungkan cita-citamu setinggi langit!', by: 'Ir. Soekarno' },
+  { type: 'tokoh', text: 'Rantai kebiasaan terlalu ringan untuk dirasakan, sampai akhirnya terlalu berat untuk diputuskan.', by: 'Warren Buffett (mengutip Samuel Johnson)' },
+  { type: 'tokoh', text: 'Butuh 20 tahun untuk membangun reputasi dan lima menit untuk menghancurkannya. Kalau kamu memikirkan itu, kamu akan bertindak berbeda.', by: 'Warren Buffett' },
+  { type: 'tokoh', text: 'Seseorang bisa duduk berteduh hari ini karena ada orang yang menanam pohon sejak lama.', by: 'Warren Buffett' },
+  { type: 'tokoh', text: 'Investasi terpenting yang bisa kamu lakukan adalah investasi pada dirimu sendiri.', by: 'Warren Buffett' },
+  { type: 'tokoh', text: 'Seorang investor cukup melakukan sedikit hal dengan benar, asalkan ia menghindari kesalahan-kesalahan besar.', by: 'Warren Buffett' },
+];

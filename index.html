@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0f1a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Fokus">
+  <title>Fokus</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><img src="icon.svg" alt=""><span>Fokus</span></div>
+    <div class="today" id="todayLabel"></div>
+  </header>
+
+  <main>
+    <!-- ================= BERANDA ================= -->
+    <section class="tab active" id="tab-home">
+      <div class="ring-wrap">
+        <svg class="ring" viewBox="0 0 200 200">
+          <defs>
+            <linearGradient id="grad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#34d399"/>
+              <stop offset="100%" stop-color="#8b5cf6"/>
+            </linearGradient>
+          </defs>
+          <circle class="ring-bg" cx="100" cy="100" r="88"/>
+          <circle class="ring-fg" id="ringFg" cx="100" cy="100" r="88"/>
+        </svg>
+        <div class="ring-text">
+          <div class="days" id="days">0</div>
+          <div class="days-label">hari bertahan</div>
+          <div class="clock" id="clock">00:00:00</div>
+        </div>
+      </div>
+      <div class="next" id="nextMilestone"></div>
+
+      <div class="stats">
+        <div class="stat"><b id="statBest">0</b><span>rekor (hari)</span></div>
+        <div class="stat"><b id="statWins">0</b><span>godaan dilawan</span></div>
+        <div class="stat"><b id="statMonth">0</b><span>bersih bulan ini</span></div>
+      </div>
+
+      <button class="btn big primary" id="btnUrge">🛡️ Lagi tergoda</button>
+
+      <div class="card quote" id="quoteCard">
+        <div class="quote-text" id="quoteText"></div>
+        <div class="quote-by" id="quoteBy"></div>
+        <button class="icon-btn" id="quoteNext" aria-label="Quote lain">↻</button>
+      </div>
+
+      <button class="btn ghost" id="btnRelapse">Kebobolan</button>
+    </section>
+
+    <!-- ================= KALENDER ================= -->
+    <section class="tab" id="tab-cal">
+      <div class="cal-head">
+        <button class="icon-btn" id="calPrev">‹</button>
+        <h2 id="calTitle"></h2>
+        <button class="icon-btn" id="calNext">›</button>
+      </div>
+      <div class="cal-dow"><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span><span>Min</span></div>
+      <div class="cal-grid" id="calGrid"></div>
+      <div class="legend">
+        <span><i class="dot green"></i>Bersih</span>
+        <span><i class="dot red"></i>Kebobolan</span>
+        <span><i class="dot ring-dot"></i>Ada godaan</span>
+      </div>
+      <div class="stats" id="calStats"></div>
+      <div id="dayDetail"></div>
+    </section>
+
+    <!-- ================= RIWAYAT ================= -->
+    <section class="tab" id="tab-log">
+      <h2>Pemicu terbanyak</h2>
+      <div class="card" id="triggerBars"></div>
+      <h2>Riwayat</h2>
+      <div id="eventList"></div>
+    </section>
+
+    <!-- ================= PENGATURAN ================= -->
+    <section class="tab" id="tab-set">
+      <h2>Alasan saya</h2>
+      <p class="hint">Satu alasan per baris. Akan muncul saat kamu tergoda.</p>
+      <textarea id="setReasons" rows="4"></textarea>
+
+      <h2>Aktivitas pengganti</h2>
+      <p class="hint">Satu aktivitas per baris.</p>
+      <textarea id="setActs" rows="5"></textarea>
+
+      <h2>Lainnya</h2>
+      <label class="row">Durasi timer godaan
+        <select id="setTimer">
+          <option value="5">5 menit</option>
+          <option value="10">10 menit</option>
+          <option value="15">15 menit</option>
+          <option value="20">20 menit</option>
+        </select>
+      </label>
+      <label class="row">Tampilkan konten islami
+        <input type="checkbox" id="setIslami">
+      </label>
+      <label class="row col">Waktu mulai hitungan sekarang
+        <input type="datetime-local" id="setStart">
+      </label>
+      <button class="btn primary" id="btnSaveSet">Simpan</button>
+
+      <h2>Data</h2>
+      <p class="hint">Data hanya tersimpan di HP ini. Rutin backup ya.</p>
+      <button class="btn" id="btnBackup">⬇️ Backup (JSON)</button>
+      <label class="btn file">⬆️ Restore dari backup<input type="file" id="fileRestore" accept="application/json"></label>
+      <button class="btn danger" id="btnWipe">Hapus semua data</button>
+      <p class="hint center" id="versionLabel"></p>
+    </section>
+  </main>
+
+  <nav class="bottom">
+    <button data-tab="home" class="active"><span>🏠</span>Beranda</button>
+    <button data-tab="cal"><span>📅</span>Kalender</button>
+    <button data-tab="log"><span>📊</span>Riwayat</button>
+    <button data-tab="set"><span>⚙️</span>Atur</button>
+  </nav>
+
+  <!-- ================= OVERLAY: ONBOARDING ================= -->
+  <div class="overlay" id="ovOnboard">
+    <div class="sheet">
+      <h1>Selamat datang 👋</h1>
+      <p>Aplikasi ini membantu kamu menghitung hari, melawan godaan, dan mengenali pemicunya. Semua data hanya tersimpan di HP ini.</p>
+      <label class="col">Kapan terakhir kali?
+        <input type="datetime-local" id="obStart">
+      </label>
+      <label class="col">Kenapa kamu mau berubah? (1–3 alasan, satu per baris)
+        <textarea id="obReasons" rows="3" placeholder="Biar lebih fokus kerja&#10;Biar lebih dekat sama Allah&#10;Biar punya kendali atas diri sendiri"></textarea>
+      </label>
+      <button class="btn big primary" id="obGo">Mulai 🚀</button>
+    </div>
+  </div>
+
+  <!-- ================= OVERLAY: TERGODA ================= -->
+  <div class="overlay urge" id="ovUrge">
+    <div class="sheet full">
+      <button class="close" id="urgeClose" aria-label="Tutup">✕</button>
+      <p class="urge-title">Tahan sebentar. Godaan ini akan lewat.</p>
+
+      <div class="breath-wrap">
+        <div class="breath" id="breath"></div>
+        <div class="breath-label" id="breathLabel">Tarik napas</div>
+      </div>
+      <div class="urge-timer" id="urgeTimer">10:00</div>
+      <p class="hint center" id="urgeMsg">Ikuti lingkaran: tarik napas, tahan, hembuskan pelan.</p>
+
+      <div class="card" id="urgeIslami">
+        <h3>🤲 Ingat Allah</h3>
+        <p class="arab">أَعُوذُ بِاللهِ مِنَ الشَّيْطَانِ الرَّجِيْمِ</p>
+        <p class="hint">A'ūdzu billāhi minasy-syaithānir-rajīm. Lalu ambil wudhu, dan kalau bisa sholat dua rakaat.</p>
+      </div>
+
+      <div class="card">
+        <h3>💡 Alasan kamu</h3>
+        <ul id="urgeReasons" class="reasons"></ul>
+      </div>
+
+      <div class="card">
+        <h3>🏃 Lakukan salah satu, sekarang</h3>
+        <div id="urgeActs" class="acts"></div>
+      </div>
+
+      <div class="card quote small">
+        <div class="quote-text" id="urgeQuote"></div>
+        <div class="quote-by" id="urgeQuoteBy"></div>
+      </div>
+
+      <button class="btn big primary" id="urgeWin">✅ Udah lewat, aman</button>
+      <button class="btn ghost" id="urgeLose">Kebobolan</button>
+    </div>
+  </div>
+
+  <!-- ================= OVERLAY: SETELAH MENANG ================= -->
+  <div class="overlay" id="ovWin">
+    <div class="sheet">
+      <h1>Mantap! 💪</h1>
+      <p>Satu kemenangan lagi. Biar makin kenal polanya, apa pemicunya tadi? (boleh dilewati)</p>
+      <div class="chips" id="winChips"></div>
+      <label class="col">Seberapa kuat godaannya?
+        <input type="range" min="1" max="5" value="3" id="winIntensity">
+        <div class="range-labels"><span>Ringan</span><span>Kuat banget</span></div>
+      </label>
+      <button class="btn big primary" id="winSave">Simpan</button>
+    </div>
+  </div>
+
+  <!-- ================= OVERLAY: KEBOBOLAN ================= -->
+  <div class="overlay" id="ovRelapse">
+    <div class="sheet">
+      <h1>Gak apa-apa 🤍</h1>
+      <p>Jatuh itu bagian dari proses. Yang penting: catat pemicunya, lalu mulai lagi. Rekor dan semua kemenanganmu tetap tersimpan.</p>
+      <label class="col">Kapan?
+        <input type="datetime-local" id="rlTime">
+      </label>
+      <p class="label">Pemicunya apa?</p>
+      <div class="chips" id="rlChips"></div>
+      <label class="col">Catatan (opsional)
+        <textarea id="rlNote" rows="2" placeholder="Misal: rebahan sambil scroll jam 12 malam"></textarea>
+      </label>
+      <button class="btn big primary" id="rlSave">Catat & mulai lagi</button>
+      <button class="btn ghost" id="rlCancel">Batal</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <div id="confetti"></div>
+
+  <script src="quotes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
