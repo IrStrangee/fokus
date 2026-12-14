@@ -1,26 +1,26 @@
-// ===================== Fokus — harian.js =====================
+// ===================== Focus — harian.js =====================
 // Checklist harian: sholat (dengan status), rutinitas, streak, dan insight.
 // Data: S.checklist = daftar item, S.daily = { 'YYYY-MM-DD': { idItem: nilai } }
 
 const DEFAULT_CHECKLIST = [
-  { id: 'subuh', name: 'Subuh', type: 'sholat' },
-  { id: 'dzuhur', name: 'Dzuhur', type: 'sholat' },
-  { id: 'ashar', name: 'Ashar', type: 'sholat' },
+  { id: 'subuh', name: 'Fajr', type: 'sholat' },
+  { id: 'dzuhur', name: 'Dhuhr', type: 'sholat' },
+  { id: 'ashar', name: 'Asr', type: 'sholat' },
   { id: 'maghrib', name: 'Maghrib', type: 'sholat' },
-  { id: 'isya', name: 'Isya', type: 'sholat' },
-  { id: 'mandi-pagi', name: 'Mandi pagi', type: 'cek' },
-  { id: 'dhuha', name: 'Sholat dhuha', type: 'cek' },
-  { id: 'malam', name: 'Bersih-bersih malam', type: 'pilihan', options: ['Mandi', 'Cuci muka + sikat gigi'] },
-  { id: 'tidur', name: 'Tidur sebelum 23.00', type: 'cek' },
+  { id: 'isya', name: 'Isha', type: 'sholat' },
+  { id: 'mandi-pagi', name: 'Morning shower', type: 'cek' },
+  { id: 'dhuha', name: 'Dhuha', type: 'cek' },
+  { id: 'malam', name: 'Night routine', type: 'pilihan', options: ['Shower', 'Wash face + brush teeth'] },
+  { id: 'tidur', name: 'In bed by 11 pm', type: 'cek' },
 ];
 const STATUS_SHOLAT = [
-  { v: 'jamaah', label: 'Berjamaah' },
-  { v: 'sendiri', label: 'Sendiri' },
-  { v: 'telat', label: 'Telat' },
-  { v: 'lewat', label: 'Terlewat' },
+  { v: 'jamaah', label: "Jama'ah" },
+  { v: 'sendiri', label: 'Alone' },
+  { v: 'telat', label: 'Late' },
+  { v: 'lewat', label: 'Missed' },
 ];
-const NAMA_HARI = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
-const TIPE_LABEL = { cek: 'Centang', pilihan: 'Pilihan', sholat: 'Status sholat' };
+const NAMA_HARI = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const TIPE_LABEL = { cek: 'Checkbox', pilihan: 'Choice', sholat: 'Prayer status' };
 
 let hDay = dayKey(new Date()); // hari yang sedang dilihat di tab Harian
 
@@ -75,24 +75,24 @@ function dayPercent(k) {
 const H_LEN = 2 * Math.PI * 34;
 $('hRingFg').style.strokeDasharray = H_LEN;
 
-function streakBadge(n) { return n > 0 ? `<span class="streak">🔥 ${n} hari</span>` : ''; }
+function streakBadge(n) { return n > 0 ? `<span class="streak">🔥 ${n}</span>` : ''; }
 
 function renderHarian() {
   ensureChecklist();
   const today = dayKey(new Date());
   if (hDay > today) hDay = today;
   const d = new Date(hDay + 'T12:00');
-  $('hDate').textContent = `${NAMA_HARI[d.getDay()]}, ${d.getDate()} ${BULAN[d.getMonth()]}`;
-  $('hSub').textContent = hDay === today ? 'Hari ini' : hDay === shiftDay(today, -1) ? 'Kemarin' : 'Mengisi hari lalu';
+  $('hDate').textContent = `${NAMA_HARI[d.getDay()]}, ${BULAN[d.getMonth()]} ${d.getDate()}`;
+  $('hSub').textContent = hDay === today ? 'Today' : hDay === shiftDay(today, -1) ? 'Yesterday' : 'Filling in a past day';
   $('hNext').style.visibility = hDay >= today ? 'hidden' : 'visible';
 
   // Ringkasan
   const total = S.checklist.length;
   const done = S.checklist.filter((i) => isDone(i, hDay)).length;
   $('hRingFg').style.strokeDashoffset = H_LEN * (1 - (total ? done / total : 0));
-  $('hCount').textContent = `${done}/${total}`;
+  $('hCount').textContent = `${done} of ${total} done`;
   $('hSholatStreak').textContent = streakOf(sholatLengkap);
-  $('hAllMsg').textContent = total && done === total ? 'Semua selesai! 🎉' : `${total - done} lagi`;
+  $('hAllMsg').textContent = total && done === total ? 'All done. Beautiful day 🌅' : `${total - done} to go`;
 
   // Sholat
   const sh = sholatItems();
@@ -152,7 +152,7 @@ function renderHeatmap(today) {
   for (let i = 0; i < 28; i++) {
     const k = shiftDay(start, i);
     const p = dayPercent(k);
-    const style = p > 0 ? `style="background:rgba(52,211,153,${0.12 + p * 0.7})"` : '';
+    const style = p > 0 ? `style="background:rgba(230,69,83,${0.1 + p * 0.75});color:${p > 0.55 ? '#fff' : 'inherit'}"` : '';
     html += `<button class="hm-cell${k === hDay ? ' sel' : ''}" data-k="${k}" ${style}>${+k.slice(8)}</button>`;
   }
   $('hHeat').innerHTML = html;
@@ -168,7 +168,7 @@ function renderInsight(today) {
   const days = Object.keys(S.daily).filter((k) => k < today); // hari yang sudah lewat & pernah diisi
 
   const checks = [];
-  if (sholatItems().length) checks.push({ name: 'Sholat 5 waktu lengkap', fn: sholatLengkap });
+  if (sholatItems().length) checks.push({ name: 'All five prayers', fn: sholatLengkap });
   S.checklist.filter((i) => i.type !== 'sholat').forEach((it) => checks.push({ name: it.name, fn: (k) => isDone(it, k) }));
 
   const avg = (arr) => arr.reduce((s, k) => s + (events[k] || 0), 0) / arr.length;
@@ -182,13 +182,13 @@ function renderInsight(today) {
   rows.sort((x, y) => y.pct - x.pct);
 
   if (days.length < 7) {
-    $('hInsight').innerHTML = `<div class="empty-msg">Isi checklist minimal 7 hari untuk melihat pola. Sekarang: ${days.length}/7 hari.</div>`;
+    $('hInsight').innerHTML = `<div class="empty-msg">Fill in your checklist for at least 7 days to see patterns. So far: ${days.length}/7.</div>`;
   } else if (!rows.length) {
-    $('hInsight').innerHTML = '<div class="empty-msg">Belum terlihat pola yang jelas. Terus isi ya, makin banyak data makin akurat.</div>';
+    $('hInsight').innerHTML = '<div class="empty-msg">No clear pattern yet. Keep going: more days, sharper insights.</div>';
   } else {
     $('hInsight').innerHTML = rows.slice(0, 3).map((r) =>
-      `<div class="insight"><b>${esc(r.name)}</b>: di hari kamu melakukannya, godaan & kebobolan <b class="up">${r.pct}% lebih jarang</b>
-      <div class="meta">rata-rata ${r.a.toFixed(1)} vs ${r.b.toFixed(1)} kali per hari</div></div>`).join('');
+      `<div class="insight"><b>${esc(r.name)}</b>: on days you do it, urges & slips are <b class="up">${r.pct}% less frequent</b>
+      <div class="meta">avg ${r.a.toFixed(1)} vs ${r.b.toFixed(1)} per day</div></div>`).join('');
   }
 }
 
@@ -199,10 +199,10 @@ function renderChecklistSettings() {
     <div class="cl-row">
       <div class="cl-name" data-i="${i}"><b>${esc(it.name)}</b>
         <span class="meta">${TIPE_LABEL[it.type]}${it.options ? ': ' + it.options.map(esc).join(' / ') : ''}</span></div>
-      <button data-up="${i}" aria-label="Naik">↑</button>
-      <button data-down="${i}" aria-label="Turun">↓</button>
-      <button data-del="${i}" aria-label="Hapus">🗑</button>
-    </div>`).join('') || '<div class="empty-msg">Daftar kosong.</div>';
+      <button data-up="${i}" aria-label="Move up">↑</button>
+      <button data-down="${i}" aria-label="Move down">↓</button>
+      <button data-del="${i}" aria-label="Delete">🗑</button>
+    </div>`).join('') || '<div class="empty-msg">Your checklist is empty.</div>';
 
   const move = (i, j) => {
     if (j < 0 || j >= S.checklist.length) return;
@@ -214,7 +214,7 @@ function renderChecklistSettings() {
   $('clList').querySelectorAll('[data-del]').forEach((b) => {
     b.onclick = () => {
       const it = S.checklist[+b.dataset.del];
-      if (!confirm(`Hapus "${it.name}" dari checklist?`)) return;
+      if (!confirm(`Remove "${it.name}" from your checklist?`)) return;
       S.checklist.splice(+b.dataset.del, 1);
       save(); renderChecklistSettings();
     };
@@ -222,7 +222,7 @@ function renderChecklistSettings() {
   $('clList').querySelectorAll('.cl-name').forEach((el) => {
     el.onclick = () => {
       const it = S.checklist[+el.dataset.i];
-      const nama = prompt('Ganti nama:', it.name);
+      const nama = prompt('Rename:', it.name);
       if (nama && nama.trim()) { it.name = nama.trim(); save(); renderChecklistSettings(); }
     };
   });
@@ -232,16 +232,16 @@ $('clAdd').onclick = () => {
   ensureChecklist();
   const name = $('clName').value.trim();
   const type = $('clType').value;
-  if (!name) return toast('Nama kegiatan belum diisi');
+  if (!name) return toast('Please give it a name');
   const item = { id: 'c' + Date.now(), name, type };
   if (type === 'pilihan') {
     item.options = $('clOpts').value.split(',').map((s) => s.trim()).filter(Boolean);
-    if (item.options.length < 2) return toast('Isi minimal 2 pilihan, pisahkan dengan koma');
+    if (item.options.length < 2) return toast('Add at least 2 options, separated by commas');
   }
   S.checklist.push(item);
   save();
   $('clName').value = '';
   $('clOpts').value = '';
   renderChecklistSettings();
-  toast(`"${name}" ditambahkan ✓`);
+  toast(`"${name}" added ✓`);
 };

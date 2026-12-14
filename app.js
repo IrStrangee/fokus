@@ -1,26 +1,41 @@
-// ===================== Fokus — app.js =====================
+// ===================== Focus — app.js =====================
 // Semua data disimpan di localStorage (hanya di HP ini).
 
-const VERSI_APP = '1.1';
-const KEY = 'fokus.v1';
+const VERSI_APP = '1.2';
+const KEY = 'fokus.v1'; // jangan diganti: data lama tersimpan dengan nama ini
 const HARI = 86400000; // 1 hari dalam milidetik
 const MILESTONES = [1, 3, 7, 14, 21, 30, 45, 60, 90, 120, 180, 270, 365, 500, 730, 1000];
-const TRIGGERS = ['Bosan', 'Stres', 'Capek', 'Kesepian', 'Main HP', 'Rebahan', 'Larut malam', 'Baru bangun', 'Lihat konten', 'Sendirian di kamar', 'Lainnya'];
-const DEFAULT_ACTS = ['Push-up 20x', 'Mandi / cuci muka air dingin', 'Keluar kamar, jalan sebentar', 'Ambil wudhu', 'Taruh HP di ruangan lain', 'Minum segelas air', 'Telepon / chat teman atau keluarga'];
-const BULAN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+const TRIGGERS = ['Bored', 'Stressed', 'Tired', 'Lonely', 'On my phone', 'Lying in bed', 'Late night', 'Just woke up', 'Saw something', 'Alone in my room', 'Other'];
+// Terjemahan pemicu lama (versi bahasa Indonesia) -> bahasa Inggris
+const OLD_TRIGGERS = { 'Bosan': 'Bored', 'Stres': 'Stressed', 'Capek': 'Tired', 'Kesepian': 'Lonely', 'Main HP': 'On my phone', 'Rebahan': 'Lying in bed', 'Larut malam': 'Late night', 'Baru bangun': 'Just woke up', 'Lihat konten': 'Saw something', 'Sendirian di kamar': 'Alone in my room', 'Lainnya': 'Other' };
+const DEFAULT_ACTS = ['20 push-ups', 'Cold shower or splash your face', 'Step out for a short walk', 'Make wudhu', 'Put your phone in another room', 'Drink a glass of water', 'Call or text a friend or family'];
+const OLD_ACTS = { 'Push-up 20x': '20 push-ups', 'Mandi / cuci muka air dingin': 'Cold shower or splash your face', 'Keluar kamar, jalan sebentar': 'Step out for a short walk', 'Ambil wudhu': 'Make wudhu', 'Taruh HP di ruangan lain': 'Put your phone in another room', 'Minum segelas air': 'Drink a glass of water', 'Telepon / chat teman atau keluarga': 'Call or text a friend or family' };
+const BULAN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const HARI_PENDEK = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
 const $ = (id) => document.getElementById(id);
 let S = load();
+migrate();
 
 // ---------- Simpan & muat ----------
 function load() {
   try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; }
 }
 function save() { localStorage.setItem(KEY, JSON.stringify(S)); }
+// Data dari versi lama (bahasa Indonesia) diterjemahkan sekali, tanpa menghapus apa pun
+function migrate() {
+  if (!S || S.lang === 'en') return;
+  const tr = (arr) => (arr || []).map((t) => OLD_TRIGGERS[t] || t);
+  S.urges.forEach((u) => (u.triggers = tr(u.triggers)));
+  S.relapses.forEach((r) => (r.triggers = tr(r.triggers)));
+  S.activities = (S.activities || []).map((x) => OLD_ACTS[x] || x);
+  S.lang = 'en';
+  save();
+}
 function newState(start, reasons) {
   return {
     firstStart: start, start, relapses: [], urges: [],
-    reasons, activities: [...DEFAULT_ACTS], timerMin: 10, showIslami: true, celebrated: 0,
+    reasons, activities: [...DEFAULT_ACTS], timerMin: 10, showIslami: true, celebrated: 0, lang: 'en',
   };
 }
 
@@ -30,7 +45,7 @@ function dayKey(d) { d = new Date(d); return `${d.getFullYear()}-${pad(d.getMont
 function toInput(d) { d = new Date(d); return `${dayKey(d)}T${pad(d.getHours())}:${pad(d.getMinutes())}`; }
 function fmtTime(d) {
   d = new Date(d);
-  return `${d.getDate()} ${BULAN[d.getMonth()].slice(0, 3)} ${d.getFullYear()}, ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  return `${BULAN[d.getMonth()].slice(0, 3)} ${d.getDate()}, ${d.getFullYear()} · ${pad(d.getHours())}:${pad(d.getMinutes())}`;
 }
 function esc(s) { return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 function lines(text) { return text.split('\n').map((s) => s.trim()).filter(Boolean); }
@@ -88,7 +103,7 @@ function toast(msg, ms = 3500) {
 
 function confetti() {
   const box = $('confetti');
-  const colors = ['#34d399', '#8b5cf6', '#fbbf24', '#60a5fa', '#f472b6'];
+  const colors = ['#e64553', '#fe640b', '#df8e1d', '#ea76cb', '#209fb5'];
   for (let i = 0; i < 80; i++) {
     const c = document.createElement('i');
     c.style.left = Math.random() * 100 + 'vw';
@@ -136,7 +151,8 @@ function renderHome() {
   const days = Math.floor(totalDays);
   const rest = ms % HARI;
   $('days').textContent = days;
-  $('clock').textContent = `${pad(Math.floor(rest / 3600000))}:${pad(Math.floor((rest % 3600000) / 60000))}:${pad(Math.floor((rest % 60000) / 1000))}`;
+  $('daysLabel').textContent = days === 1 ? 'sunrise strong' : 'sunrises strong';
+  $('clock').textContent = `+ ${Math.floor(rest / 3600000)}h ${pad(Math.floor((rest % 3600000) / 60000))}m ${pad(Math.floor((rest % 60000) / 1000))}s today`;
 
   // Progres menuju milestone berikutnya
   const next = MILESTONES.find((m) => m > days) || days + 100;
@@ -144,19 +160,20 @@ function renderHome() {
   const prog = Math.min(1, (totalDays - prev) / (next - prev));
   $('ringFg').style.strokeDashoffset = RING_LEN * (1 - prog);
   const left = next - totalDays;
-  $('nextMilestone').innerHTML = `Target berikutnya: <b>${next} hari</b> · ${left < 1 ? 'kurang dari sehari lagi' : Math.ceil(left) + ' hari lagi'}`;
+  $('nextMilestone').innerHTML = `Next milestone: <b>${next} days</b> · ${left < 1 ? 'less than a day to go' : Math.ceil(left) + ' to go'}`;
 
   const now = new Date();
   $('statBest').textContent = bestDays();
   $('statWins').textContent = S.urges.filter((u) => u.resisted).length;
   $('statMonth').textContent = cleanDaysInMonth(now.getFullYear(), now.getMonth());
+  $('statMonthLabel').textContent = 'clear days · ' + BULAN[now.getMonth()].slice(0, 3);
 
   // Rayakan milestone (sekali per milestone)
   if (prev > 0 && prev > S.celebrated) {
     S.celebrated = prev;
     save();
     confetti();
-    toast(`🎉 Selamat! ${prev} hari tercapai. Pertahankan!`, 5000);
+    toast(`🌅 ${prev} sunrises! Keep going.`, 5000);
   }
 }
 
@@ -178,7 +195,7 @@ function chipValues(boxId) { return [...$(boxId).querySelectorAll('.chip.on')].m
 let urgeTimer = null, breathTimer = null;
 
 function startUrge() {
-  const reasons = S.reasons.length ? S.reasons : ['(Belum ada alasan. Tambahkan di menu Atur.)'];
+  const reasons = S.reasons.length ? S.reasons : ['(No reasons yet. Add them in You.)'];
   $('urgeReasons').innerHTML = reasons.map((r) => `<li>${esc(r)}</li>`).join('');
   $('urgeActs').innerHTML = '';
   S.activities.forEach((a) => {
@@ -192,7 +209,7 @@ function startUrge() {
   const q = randomQuote();
   $('urgeQuote').textContent = q.text;
   $('urgeQuoteBy').textContent = '— ' + q.by;
-  $('urgeMsg').textContent = 'Ikuti lingkaran: tarik napas, tahan, hembuskan pelan.';
+  $('urgeMsg').textContent = 'Follow the circle: breathe in, hold, let it go.';
 
   // Timer mundur
   const end = Date.now() + S.timerMin * 60000;
@@ -201,7 +218,7 @@ function startUrge() {
     $('urgeTimer').textContent = `${pad(Math.floor(left / 60000))}:${pad(Math.floor((left % 60000) / 1000))}`;
     if (left === 0) {
       clearInterval(urgeTimer);
-      $('urgeMsg').textContent = 'Waktunya habis. Biasanya godaan sudah jauh turun sekarang. Gimana rasanya?';
+      $('urgeMsg').textContent = "Time's up. The wave has usually passed by now. How do you feel?";
     }
   };
   tick();
@@ -215,7 +232,7 @@ function startUrge() {
   const t0 = Date.now();
   const bt = () => {
     const s = ((Date.now() - t0) / 1000) % 14;
-    $('breathLabel').textContent = s < 4 ? 'Tarik napas' : s < 8 ? 'Tahan' : 'Hembuskan pelan';
+    $('breathLabel').textContent = s < 4 ? 'Breathe in' : s < 8 ? 'Hold' : 'Let it go';
   };
   bt();
   breathTimer = setInterval(bt, 250);
@@ -242,7 +259,7 @@ $('winSave').onclick = () => {
   closeOv('ovWin');
   renderHome();
   confetti();
-  toast(`💪 Godaan ke-${S.urges.filter((u) => u.resisted).length} berhasil dilawan!`);
+  toast(`🌊 Wave #${S.urges.filter((u) => u.resisted).length} ridden. Proud of you.`);
 };
 $('urgeLose').onclick = () => { stopUrge(); openRelapse(); };
 
@@ -257,9 +274,9 @@ $('btnRelapse').onclick = openRelapse;
 $('rlCancel').onclick = () => closeOv('ovRelapse');
 $('rlSave').onclick = () => {
   const t = new Date($('rlTime').value);
-  if (isNaN(t)) return toast('Waktunya belum diisi');
-  if (t > new Date()) return toast('Waktunya tidak boleh di masa depan');
-  if (t < new Date(S.start)) return toast('Waktunya sebelum hitungan sekarang dimulai');
+  if (isNaN(t)) return toast('Please fill in the time');
+  if (t > new Date()) return toast("The time can't be in the future");
+  if (t < new Date(S.start)) return toast('That time is before your current run started');
   S.relapses.push({ t: t.toISOString(), triggers: chipValues('rlChips'), note: $('rlNote').value.trim() });
   S.start = t.toISOString();
   S.celebrated = passedMilestone();
@@ -268,7 +285,7 @@ $('rlSave').onclick = () => {
   renderHome();
   const q = S.showIslami ? QUOTES.find((x) => x.by.includes('Az-Zumar')) : QUOTES.find((x) => x.by.includes('Lombardi'));
   showQuote(q);
-  toast('Hitungan dimulai lagi. Kamu masih di jalur yang benar 🤍', 5000);
+  toast("New dawn, fresh start. You're still on the path 🤍", 5000);
 };
 
 // ---------- Kalender ----------
@@ -301,18 +318,18 @@ function renderCalendar() {
 
   const inMonth = (t) => { const d = new Date(t); return d.getFullYear() === calY && d.getMonth() === calM; };
   $('calStats').innerHTML = `
-    <div class="stat"><b>${cleanDaysInMonth(calY, calM)}</b><span>hari bersih</span></div>
-    <div class="stat"><b>${S.relapses.filter((r) => inMonth(r.t)).length}</b><span>kebobolan</span></div>
-    <div class="stat"><b>${S.urges.filter((u) => u.resisted && inMonth(u.t)).length}</b><span>godaan dilawan</span></div>`;
+    <div class="stat"><b class="c-yellow">${cleanDaysInMonth(calY, calM)}</b><span>clear days</span></div>
+    <div class="stat"><b>${S.relapses.filter((r) => inMonth(r.t)).length}</b><span>slips</span></div>
+    <div class="stat"><b class="c-accent">${S.urges.filter((u) => u.resisted && inMonth(u.t)).length}</b><span>waves ridden</span></div>`;
 
   if (calSel) {
     const evs = allEvents().filter((e) => dayKey(e.t) === calSel);
     const [y, m, d] = calSel.split('-');
-    $('dayDetail').innerHTML = `<h2>${+d} ${BULAN[+m - 1]} ${y}</h2>` +
-      (evs.length ? evs.map(eventHtml).join('') : '<div class="empty-msg">Tidak ada catatan di hari ini.</div>');
+    $('dayDetail').innerHTML = `<h2>${BULAN[+m - 1]} ${+d}, ${y}</h2>` +
+      (evs.length ? evs.map(eventHtml).join('') : '<div class="empty-msg">Nothing logged this day.</div>');
     bindDelete($('dayDetail'));
   } else {
-    $('dayDetail').innerHTML = '<p class="hint center">Ketuk tanggal untuk lihat catatannya.</p>';
+    $('dayDetail').innerHTML = '<p class="hint center">Tap a date to see its notes.</p>';
   }
 }
 $('calPrev').onclick = () => { calM--; if (calM < 0) { calM = 11; calY--; } calSel = null; renderCalendar(); };
@@ -327,19 +344,19 @@ function allEvents() {
 }
 function eventHtml(e) {
   const isU = e.kind === 'urge';
-  const title = isU ? `Godaan dilawan${e.intensity ? ' · kekuatan ' + e.intensity + '/5' : ''}` : 'Kebobolan';
-  const tags = e.triggers && e.triggers.length ? e.triggers.map(esc).join(' · ') : '<span class="meta">tanpa pemicu</span>';
+  const title = isU ? `Wave ridden${e.intensity ? ' · intensity ' + e.intensity + '/5' : ''}` : 'Slipped';
+  const tags = e.triggers && e.triggers.length ? e.triggers.map(esc).join(' · ') : '<span class="meta">no trigger noted</span>';
   return `<div class="event">
-    <div class="ic">${isU ? '🛡️' : '🔄'}</div>
+    <div class="ic">${isU ? '🌊' : '🌅'}</div>
     <div><div><b>${title}</b></div><div class="meta">${fmtTime(e.t)}</div>
     <div class="tags">${tags}</div>${e.note ? `<div class="meta">${esc(e.note)}</div>` : ''}</div>
-    <button class="del" data-kind="${e.kind}" data-i="${e.i}" aria-label="Hapus">🗑</button>
+    <button class="del" data-kind="${e.kind}" data-i="${e.i}" aria-label="Delete">🗑</button>
   </div>`;
 }
 function bindDelete(container) {
   container.querySelectorAll('.del').forEach((b) => {
     b.onclick = () => {
-      if (!confirm('Hapus catatan ini?')) return;
+      if (!confirm('Delete this entry?')) return;
       const i = +b.dataset.i;
       if (b.dataset.kind === 'urge') S.urges.splice(i, 1);
       else {
@@ -364,9 +381,9 @@ function renderLog() {
   const max = top.length ? top[0][1] : 1;
   $('triggerBars').innerHTML = top.length
     ? top.map(([t, n]) => `<div class="bar"><div class="lbl"><span>${esc(t)}</span><span>${n}x</span></div><div class="track"><div class="fill" style="width:${(n / max) * 100}%"></div></div></div>`).join('')
-    : '<div class="empty-msg">Belum ada data. Pilih pemicu tiap kali kamu mencatat, nanti polanya muncul di sini.</div>';
+    : '<div class="empty-msg">No data yet. Pick a trigger whenever you log, and your patterns will show up here.</div>';
   const evs = allEvents();
-  $('eventList').innerHTML = evs.length ? evs.map(eventHtml).join('') : '<div class="empty-msg">Belum ada catatan.</div>';
+  $('eventList').innerHTML = evs.length ? evs.map(eventHtml).join('') : '<div class="empty-msg">Nothing logged yet.</div>';
   bindDelete($('eventList'));
 }
 
@@ -377,7 +394,7 @@ function renderSettings() {
   $('setTimer').value = S.timerMin;
   $('setIslami').checked = S.showIslami;
   $('setStart').value = toInput(S.start);
-  $('versionLabel').textContent = 'Fokus v' + VERSI_APP;
+  $('versionLabel').textContent = 'Focus v' + VERSI_APP;
   renderChecklistSettings();
 }
 $('btnSaveSet').onclick = () => {
@@ -388,7 +405,7 @@ $('btnSaveSet').onclick = () => {
   const st = new Date($('setStart').value);
   if (!isNaN(st) && st <= new Date() && toInput(st) !== toInput(S.start)) {
     const lastRel = S.relapses.map((r) => r.t).sort().pop();
-    if (lastRel && st < new Date(lastRel)) return toast('Waktu mulai tidak boleh sebelum kebobolan terakhir');
+    if (lastRel && st < new Date(lastRel)) return toast("Start time can't be before your last slip");
     S.start = st.toISOString();
     if (!S.relapses.length) S.firstStart = S.start;
     S.celebrated = passedMilestone();
@@ -396,13 +413,13 @@ $('btnSaveSet').onclick = () => {
   save();
   renderHome();
   showQuote(dailyQuote());
-  toast('Tersimpan ✓');
+  toast('Saved ✓');
 };
 $('btnBackup').onclick = () => {
   const blob = new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = `fokus-backup-${dayKey(new Date())}.json`;
+  a.download = `focus-backup-${dayKey(new Date())}.json`;
   a.click();
 };
 $('fileRestore').onchange = async (e) => {
@@ -411,15 +428,16 @@ $('fileRestore').onchange = async (e) => {
   try {
     const data = JSON.parse(await f.text());
     if (!data.start || !Array.isArray(data.relapses)) throw new Error();
-    if (!confirm('Data sekarang akan diganti dengan isi backup. Lanjut?')) return;
+    if (!confirm('Your current data will be replaced by the backup. Continue?')) return;
     S = data;
+    migrate();
     save();
     location.reload();
-  } catch { toast('File backup tidak valid'); }
+  } catch { toast('That backup file is not valid'); }
   e.target.value = '';
 };
 $('btnWipe').onclick = () => {
-  if (!confirm('Yakin hapus SEMUA data? Tidak bisa dibatalkan.')) return;
+  if (!confirm('Erase ALL data? This cannot be undone.')) return;
   localStorage.removeItem(KEY);
   location.reload();
 };
@@ -427,7 +445,7 @@ $('btnWipe').onclick = () => {
 // ---------- Onboarding ----------
 $('obGo').onclick = () => {
   const st = new Date($('obStart').value);
-  if (isNaN(st) || st > new Date()) return toast('Isi waktu yang valid (tidak di masa depan)');
+  if (isNaN(st) || st > new Date()) return toast('Please enter a valid time (not in the future)');
   S = newState(st.toISOString(), lines($('obReasons').value));
   // Anggap milestone yang sudah lewat tidak perlu dirayakan ulang
   S.celebrated = passedMilestone();
@@ -436,10 +454,20 @@ $('obGo').onclick = () => {
   start();
 };
 
+// Sapaan sesuai jam
+function greeting(h) {
+  if (h >= 4 && h < 11) return 'Good morning. One more sunrise. 🌅';
+  if (h >= 11 && h < 15) return 'Good afternoon. Keep it steady.';
+  if (h >= 15 && h < 18) return 'Good afternoon. Almost through the day.';
+  if (h >= 18 && h < 22) return 'Good evening. You did well today.';
+  return "It's late. Rest is part of the plan. 🌙";
+}
+
 // ---------- Mulai ----------
 function start() {
   const n = new Date();
-  $('todayLabel').textContent = `${n.getDate()} ${BULAN[n.getMonth()]} ${n.getFullYear()}`;
+  $('todayLabel').textContent = `${HARI_PENDEK[n.getDay()]}, ${BULAN[n.getMonth()].slice(0, 3)} ${n.getDate()}`;
+  $('hello').textContent = greeting(n.getHours());
   showQuote(dailyQuote());
   renderHome();
   setInterval(renderHome, 1000);

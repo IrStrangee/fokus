@@ -1,64 +1,67 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0b0f1a">
+  <meta name="theme-color" content="#eff1f5">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Fokus">
-  <title>Fokus</title>
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Focus">
+  <title>Focus</title>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icon-180.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- Ikon custom (dipakai di menu bawah) -->
+  <svg width="0" height="0" style="position:absolute">
+    <symbol id="i-today" viewBox="0 0 24 24"><path d="M4 17h16M6 21h12"/><path d="M7 17a5 5 0 0 1 10 0"/><path d="M12 5v2M5.6 8.6l1.4 1.4M18.4 8.6L17 10"/></symbol>
+    <symbol id="i-daily" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12.5l2.3 2.3 4.7-5"/></symbol>
+    <symbol id="i-journey" viewBox="0 0 24 24"><path d="M5 19c4 0 3-6 7-6s3-6 7-6"/><circle cx="5" cy="19" r="1.6"/><circle cx="19" cy="7" r="1.6"/></symbol>
+    <symbol id="i-patterns" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+    <symbol id="i-you" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></symbol>
+  </svg>
+
   <header class="top">
-    <div class="brand"><img src="icon.svg" alt=""><span>Fokus</span></div>
+    <div class="brand"><img src="icon.svg" alt=""><span>Focus</span></div>
     <div class="today" id="todayLabel"></div>
   </header>
 
   <main>
-    <!-- ================= BERANDA ================= -->
+    <!-- ================= TODAY ================= -->
     <section class="tab active" id="tab-home">
+      <p class="hello" id="hello"></p>
       <div class="ring-wrap">
         <svg class="ring" viewBox="0 0 200 200">
-          <defs>
-            <linearGradient id="grad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#34d399"/>
-              <stop offset="100%" stop-color="#8b5cf6"/>
-            </linearGradient>
-          </defs>
           <circle class="ring-bg" cx="100" cy="100" r="88"/>
           <circle class="ring-fg" id="ringFg" cx="100" cy="100" r="88"/>
         </svg>
         <div class="ring-text">
           <div class="days" id="days">0</div>
-          <div class="days-label">hari bertahan</div>
-          <div class="clock" id="clock">00:00:00</div>
+          <div class="days-label" id="daysLabel">sunrises strong</div>
+          <div class="clock" id="clock"></div>
         </div>
       </div>
       <div class="next" id="nextMilestone"></div>
 
       <div class="stats">
-        <div class="stat"><b id="statBest">0</b><span>rekor (hari)</span></div>
-        <div class="stat"><b id="statWins">0</b><span>godaan dilawan</span></div>
-        <div class="stat"><b id="statMonth">0</b><span>bersih bulan ini</span></div>
+        <div class="stat"><b class="c-peach" id="statBest">0</b><span>best run</span></div>
+        <div class="stat"><b class="c-accent" id="statWins">0</b><span>waves ridden</span></div>
+        <div class="stat"><b class="c-yellow" id="statMonth">0</b><span id="statMonthLabel">clear days</span></div>
       </div>
 
-      <button class="btn big primary" id="btnUrge">🛡️ Lagi tergoda</button>
+      <button class="btn big primary" id="btnUrge">🌊 I need a minute</button>
+      <button class="btn ghost" id="btnRelapse">I slipped</button>
 
       <div class="card quote" id="quoteCard">
         <div class="quote-text" id="quoteText"></div>
         <div class="quote-by" id="quoteBy"></div>
-        <button class="icon-btn" id="quoteNext" aria-label="Quote lain">↻</button>
+        <button class="icon-btn" id="quoteNext" aria-label="Another quote">↻</button>
       </div>
-
-      <button class="btn ghost" id="btnRelapse">Kebobolan</button>
     </section>
 
-    <!-- ================= HARIAN ================= -->
+    <!-- ================= DAILY ================= -->
     <section class="tab" id="tab-harian">
       <div class="cal-head">
         <button class="icon-btn" id="hPrev">‹</button>
@@ -69,170 +72,165 @@
       <div class="card h-sum">
         <div class="mini-ring">
           <svg viewBox="0 0 80 80">
-            <defs>
-              <linearGradient id="grad2" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#34d399"/>
-                <stop offset="100%" stop-color="#8b5cf6"/>
-              </linearGradient>
-            </defs>
             <circle class="ring-bg" cx="40" cy="40" r="34"/>
-            <circle class="ring-fg" id="hRingFg" style="stroke:url(#grad2)" cx="40" cy="40" r="34"/>
+            <circle class="ring-fg" id="hRingFg" cx="40" cy="40" r="34"/>
           </svg>
-          <span id="hCount">0/0</span>
         </div>
         <div>
-          <div class="h-big"><span id="hSholatStreak">0</span> hari 🔥</div>
-          <div class="hint">sholat 5 waktu lengkap berturut-turut</div>
+          <div class="h-big" id="hCount">0 of 0 done</div>
+          <div class="hint"><span id="hSholatStreak">0</span> days of full prayers 🔥</div>
           <div class="meta" id="hAllMsg"></div>
         </div>
       </div>
 
       <div id="hSholatBox">
-        <h2>🕌 Sholat</h2>
+        <h2>Prayers</h2>
         <div id="hSholat"></div>
       </div>
       <div id="hRutinBox">
-        <h2>✨ Rutinitas</h2>
+        <h2>Rituals</h2>
         <div id="hRutin"></div>
       </div>
 
-      <h2>28 hari terakhir</h2>
-      <div class="cal-dow"><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span><span>Min</span></div>
+      <h2>Last 28 days</h2>
+      <div class="cal-dow"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
       <div class="hm-grid" id="hHeat"></div>
-      <p class="hint center">Makin hijau = makin lengkap. Ketuk tanggal untuk mengisi hari itu.</p>
+      <p class="hint center">Deeper color = more complete. Tap a date to fill it in.</p>
 
-      <h2>💡 Insight</h2>
+      <h2>Insights</h2>
       <div class="card" id="hInsight"></div>
     </section>
 
-    <!-- ================= KALENDER ================= -->
+    <!-- ================= JOURNEY ================= -->
     <section class="tab" id="tab-cal">
       <div class="cal-head">
         <button class="icon-btn" id="calPrev">‹</button>
         <h2 id="calTitle"></h2>
         <button class="icon-btn" id="calNext">›</button>
       </div>
-      <div class="cal-dow"><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span><span>Min</span></div>
+      <div class="cal-dow"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
       <div class="cal-grid" id="calGrid"></div>
       <div class="legend">
-        <span><i class="dot green"></i>Bersih</span>
-        <span><i class="dot red"></i>Kebobolan</span>
-        <span><i class="dot ring-dot"></i>Ada godaan</span>
+        <span><i class="dot green"></i>Clear</span>
+        <span><i class="dot red"></i>Slipped</span>
+        <span><i class="dot ring-dot"></i>Wave</span>
       </div>
       <div class="stats" id="calStats"></div>
       <div id="dayDetail"></div>
     </section>
 
-    <!-- ================= RIWAYAT ================= -->
+    <!-- ================= PATTERNS ================= -->
     <section class="tab" id="tab-log">
-      <h2>Pemicu terbanyak</h2>
+      <h2>Top triggers</h2>
       <div class="card" id="triggerBars"></div>
-      <h2>Riwayat</h2>
+      <h2>History</h2>
       <div id="eventList"></div>
     </section>
 
-    <!-- ================= PENGATURAN ================= -->
+    <!-- ================= YOU ================= -->
     <section class="tab" id="tab-set">
-      <h2>Alasan saya</h2>
-      <p class="hint">Satu alasan per baris. Akan muncul saat kamu tergoda.</p>
+      <h2>Why you started</h2>
+      <p class="hint">One per line. Shown whenever you need a minute.</p>
       <textarea id="setReasons" rows="4"></textarea>
 
-      <h2>Aktivitas pengganti</h2>
-      <p class="hint">Satu aktivitas per baris.</p>
+      <h2>Things to do instead</h2>
+      <p class="hint">One per line.</p>
       <textarea id="setActs" rows="5"></textarea>
 
-      <h2>Checklist harian</h2>
-      <p class="hint">Ketuk nama untuk mengganti. Panah untuk mengubah urutan.</p>
+      <h2>Daily checklist</h2>
+      <p class="hint">Tap a name to rename it. Use the arrows to reorder.</p>
       <div id="clList"></div>
       <div class="card">
-        <h3>➕ Tambah kegiatan</h3>
-        <input type="text" id="clName" placeholder="Misal: Tilawah 1 halaman">
+        <h3>➕ Add an activity</h3>
+        <input type="text" id="clName" placeholder="e.g. Read 1 page of Qur'an">
         <select id="clType">
-          <option value="cek">Centang (sudah / belum)</option>
-          <option value="pilihan">Pilihan (beberapa opsi)</option>
-          <option value="sholat">Status sholat (berjamaah/sendiri/telat)</option>
+          <option value="cek">Checkbox (done / not done)</option>
+          <option value="pilihan">Choice (a few options)</option>
+          <option value="sholat">Prayer status (jama'ah / alone / late)</option>
         </select>
         <div id="clOptWrap" style="display:none">
-          <input type="text" id="clOpts" placeholder="Pilihan, pisahkan dengan koma. Misal: Lari, Push-up, Jalan">
+          <input type="text" id="clOpts" placeholder="Options, comma-separated. e.g. Run, Push-ups, Walk">
         </div>
-        <button class="btn primary" id="clAdd" style="margin-top:10px">Tambah</button>
+        <button class="btn primary" id="clAdd" style="margin-top:10px">Add</button>
       </div>
 
-      <h2>Lainnya</h2>
-      <label class="row">Durasi timer godaan
+      <h2>More</h2>
+      <label class="row">Urge timer
         <select id="setTimer">
-          <option value="5">5 menit</option>
-          <option value="10">10 menit</option>
-          <option value="15">15 menit</option>
-          <option value="20">20 menit</option>
+          <option value="5">5 min</option>
+          <option value="10">10 min</option>
+          <option value="15">15 min</option>
+          <option value="20">20 min</option>
         </select>
       </label>
-      <label class="row">Tampilkan konten islami
+      <label class="row">Show Islamic content
         <input type="checkbox" id="setIslami">
       </label>
-      <label class="row col">Waktu mulai hitungan sekarang
+      <label class="row col">Current run started at
         <input type="datetime-local" id="setStart">
       </label>
-      <button class="btn primary" id="btnSaveSet">Simpan</button>
+      <button class="btn primary" id="btnSaveSet">Save</button>
 
       <h2>Data</h2>
-      <p class="hint">Data hanya tersimpan di HP ini. Rutin backup ya.</p>
-      <button class="btn" id="btnBackup">⬇️ Backup (JSON)</button>
-      <label class="btn file">⬆️ Restore dari backup<input type="file" id="fileRestore" accept="application/json"></label>
-      <button class="btn danger" id="btnWipe">Hapus semua data</button>
+      <p class="hint">Your data lives only on this phone. Back it up now and then.</p>
+      <button class="btn" id="btnBackup">⬇️ Back up (JSON)</button>
+      <label class="btn file">⬆️ Restore from backup<input type="file" id="fileRestore" accept="application/json"></label>
+      <button class="btn danger" id="btnWipe">Erase all data</button>
       <p class="hint center" id="versionLabel"></p>
     </section>
   </main>
 
   <nav class="bottom">
-    <button data-tab="home" class="active"><span>🏠</span>Beranda</button>
-    <button data-tab="harian"><span>✅</span>Harian</button>
-    <button data-tab="cal"><span>📅</span>Kalender</button>
-    <button data-tab="log"><span>📊</span>Riwayat</button>
-    <button data-tab="set"><span>⚙️</span>Atur</button>
+    <button data-tab="home" class="active"><svg><use href="#i-today"/></svg>Today</button>
+    <button data-tab="harian"><svg><use href="#i-daily"/></svg>Daily</button>
+    <button data-tab="cal"><svg><use href="#i-journey"/></svg>Journey</button>
+    <button data-tab="log"><svg><use href="#i-patterns"/></svg>Patterns</button>
+    <button data-tab="set"><svg><use href="#i-you"/></svg>You</button>
   </nav>
 
-  <!-- ================= OVERLAY: ONBOARDING ================= -->
+  <!-- ================= OVERLAY: WELCOME ================= -->
   <div class="overlay" id="ovOnboard">
     <div class="sheet">
-      <h1>Selamat datang 👋</h1>
-      <p>Aplikasi ini membantu kamu menghitung hari, melawan godaan, dan mengenali pemicunya. Semua data hanya tersimpan di HP ini.</p>
-      <label class="col">Kapan terakhir kali?
+      <img src="icon.svg" alt="" class="sheet-logo">
+      <h1>Welcome to Focus</h1>
+      <p>A quiet place to count your days, ride out urges and spot your patterns. Everything stays on this phone.</p>
+      <label class="col">When was the last time?
         <input type="datetime-local" id="obStart">
       </label>
-      <label class="col">Kenapa kamu mau berubah? (1–3 alasan, satu per baris)
-        <textarea id="obReasons" rows="3" placeholder="Biar lebih fokus kerja&#10;Biar lebih dekat sama Allah&#10;Biar punya kendali atas diri sendiri"></textarea>
+      <label class="col">Why do you want to change? (1–3 reasons, one per line)
+        <textarea id="obReasons" rows="3" placeholder="To be fully present at work&#10;To get closer to Allah&#10;To be in control of myself"></textarea>
       </label>
-      <button class="btn big primary" id="obGo">Mulai 🚀</button>
+      <button class="btn big primary" id="obGo">Begin 🌅</button>
     </div>
   </div>
 
-  <!-- ================= OVERLAY: TERGODA ================= -->
+  <!-- ================= OVERLAY: I NEED A MINUTE ================= -->
   <div class="overlay urge" id="ovUrge">
     <div class="sheet full">
-      <button class="close" id="urgeClose" aria-label="Tutup">✕</button>
-      <p class="urge-title">Tahan sebentar. Godaan ini akan lewat.</p>
+      <button class="close" id="urgeClose" aria-label="Close">✕</button>
+      <p class="urge-title">This is a wave.<br>Let it pass.</p>
+      <p class="hint center">Urges peak, then fade. Stay with me.</p>
 
       <div class="breath-wrap">
         <div class="breath" id="breath"></div>
-        <div class="breath-label" id="breathLabel">Tarik napas</div>
+        <div class="breath-label" id="breathLabel">Breathe in</div>
       </div>
       <div class="urge-timer" id="urgeTimer">10:00</div>
-      <p class="hint center" id="urgeMsg">Ikuti lingkaran: tarik napas, tahan, hembuskan pelan.</p>
+      <p class="hint center" id="urgeMsg"></p>
 
       <div class="card" id="urgeIslami">
-        <h3>🤲 Ingat Allah</h3>
+        <h3>🤲 Seek refuge</h3>
         <p class="arab">أَعُوذُ بِاللهِ مِنَ الشَّيْطَانِ الرَّجِيْمِ</p>
-        <p class="hint">A'ūdzu billāhi minasy-syaithānir-rajīm. Lalu ambil wudhu, dan kalau bisa sholat dua rakaat.</p>
+        <p class="hint">A'ūdzu billāhi minasy-syaithānir-rajīm. Then make wudhu, and pray two rak'ahs if you can.</p>
       </div>
 
       <div class="card">
-        <h3>💡 Alasan kamu</h3>
+        <h3>💡 Why you started</h3>
         <ul id="urgeReasons" class="reasons"></ul>
       </div>
 
       <div class="card">
-        <h3>🏃 Lakukan salah satu, sekarang</h3>
+        <h3>🏃 Do one of these, now</h3>
         <div id="urgeActs" class="acts"></div>
       </div>
 
@@ -241,40 +239,40 @@
         <div class="quote-by" id="urgeQuoteBy"></div>
       </div>
 
-      <button class="btn big primary" id="urgeWin">✅ Udah lewat, aman</button>
-      <button class="btn ghost" id="urgeLose">Kebobolan</button>
+      <button class="btn big primary" id="urgeWin">I made it through ✓</button>
+      <button class="btn ghost" id="urgeLose">I slipped</button>
     </div>
   </div>
 
-  <!-- ================= OVERLAY: SETELAH MENANG ================= -->
+  <!-- ================= OVERLAY: RODE IT OUT ================= -->
   <div class="overlay" id="ovWin">
     <div class="sheet">
-      <h1>Mantap! 💪</h1>
-      <p>Satu kemenangan lagi. Biar makin kenal polanya, apa pemicunya tadi? (boleh dilewati)</p>
+      <h1>You rode it out 🌊</h1>
+      <p>One more win. What set it off? (optional)</p>
       <div class="chips" id="winChips"></div>
-      <label class="col">Seberapa kuat godaannya?
+      <label class="col">How strong was it?
         <input type="range" min="1" max="5" value="3" id="winIntensity">
-        <div class="range-labels"><span>Ringan</span><span>Kuat banget</span></div>
+        <div class="range-labels"><span>Mild</span><span>Intense</span></div>
       </label>
-      <button class="btn big primary" id="winSave">Simpan</button>
+      <button class="btn big primary" id="winSave">Save</button>
     </div>
   </div>
 
-  <!-- ================= OVERLAY: KEBOBOLAN ================= -->
+  <!-- ================= OVERLAY: I SLIPPED ================= -->
   <div class="overlay" id="ovRelapse">
     <div class="sheet">
-      <h1>Gak apa-apa 🤍</h1>
-      <p>Jatuh itu bagian dari proses. Yang penting: catat pemicunya, lalu mulai lagi. Rekor dan semua kemenanganmu tetap tersimpan.</p>
-      <label class="col">Kapan?
+      <h1>New dawn, fresh start 🤍</h1>
+      <p>Slipping is part of the process. Note what triggered it, then begin again. Your best run and every wave you've ridden stay saved.</p>
+      <label class="col">When?
         <input type="datetime-local" id="rlTime">
       </label>
-      <p class="label">Pemicunya apa?</p>
+      <p class="label">What triggered it?</p>
       <div class="chips" id="rlChips"></div>
-      <label class="col">Catatan (opsional)
-        <textarea id="rlNote" rows="2" placeholder="Misal: rebahan sambil scroll jam 12 malam"></textarea>
+      <label class="col">Note (optional)
+        <textarea id="rlNote" rows="2" placeholder="e.g. scrolling in bed at midnight"></textarea>
       </label>
-      <button class="btn big primary" id="rlSave">Catat & mulai lagi</button>
-      <button class="btn ghost" id="rlCancel">Batal</button>
+      <button class="btn big primary" id="rlSave">Log it & start again</button>
+      <button class="btn ghost" id="rlCancel">Cancel</button>
     </div>
   </div>
 

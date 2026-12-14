@@ -1,6 +1,6 @@
-// Kumpulan kalimat motivasi. type: 'islami' atau 'tokoh'
+// Kumpulan kalimat motivasi. type: 'islami' (bahasa Indonesia) atau 'tokoh' (bahasa Inggris)
 const QUOTES = [
-  // ===== Islami =====
+  // ===== Islami (bahasa Indonesia) =====
   { type: 'islami', text: 'Sesungguhnya Allah tidak mengubah keadaan suatu kaum sampai mereka mengubah keadaan yang ada pada diri mereka sendiri.', by: 'QS. Ar-Ra\'d: 11' },
   { type: 'islami', text: 'Maka sesungguhnya bersama kesulitan ada kemudahan. Sesungguhnya bersama kesulitan ada kemudahan.', by: 'QS. Al-Insyirah: 5–6' },
   { type: 'islami', text: 'Allah tidak membebani seseorang melainkan sesuai dengan kesanggupannya.', by: 'QS. Al-Baqarah: 286' },
@@ -13,26 +13,26 @@ const QUOTES = [
   { type: 'islami', text: 'Setiap anak Adam pasti berbuat salah, dan sebaik-baik orang yang berbuat salah adalah yang bertaubat.', by: 'HR. Tirmidzi' },
   { type: 'islami', text: 'Bersemangatlah terhadap apa yang bermanfaat bagimu, mintalah pertolongan kepada Allah, dan jangan lemah.', by: 'HR. Muslim' },
 
-  // ===== Tokoh =====
-  { type: 'tokoh', text: 'Hanya orang yang disiplin yang benar-benar bebas. Kalau kamu tidak disiplin, kamu jadi budak suasana hati dan hawa nafsumu.', by: 'Eliud Kipchoge, pelari maraton' },
-  { type: 'tokoh', text: 'Disiplin adalah kebebasan.', by: 'Jocko Willink, mantan Navy SEAL' },
-  { type: 'tokoh', text: 'Kamu tidak naik ke level target-targetmu. Kamu jatuh ke level sistem yang kamu punya.', by: 'James Clear, Atomic Habits' },
-  { type: 'tokoh', text: 'Setiap tindakan yang kamu lakukan adalah satu suara untuk menjadi orang yang kamu inginkan.', by: 'James Clear, Atomic Habits' },
-  { type: 'tokoh', text: 'Disiplin adalah jembatan antara tujuan dan pencapaian.', by: 'Jim Rohn' },
-  { type: 'tokoh', text: 'Saya benci setiap menit latihan, tapi saya bilang: jangan menyerah. Menderitalah sekarang, lalu jalani sisa hidupmu sebagai juara.', by: 'Muhammad Ali' },
-  { type: 'tokoh', text: 'Saya gagal berkali-kali dalam hidup saya. Dan itulah kenapa saya berhasil.', by: 'Michael Jordan' },
-  { type: 'tokoh', text: 'Bukan soal apakah kamu jatuh, tapi apakah kamu bangkit lagi.', by: 'Vince Lombardi, pelatih NFL legendaris' },
-  { type: 'tokoh', text: 'Tidak ada orang yang bebas jika ia tidak menguasai dirinya sendiri.', by: 'Epictetus' },
-  { type: 'tokoh', text: 'Orang yang paling berkuasa adalah orang yang menguasai dirinya sendiri.', by: 'Seneca' },
-  { type: 'tokoh', text: 'Kemenangan pertama dan terbaik adalah menaklukkan diri sendiri.', by: 'Plato' },
-  { type: 'tokoh', text: 'Menguasai orang lain itu kekuatan. Menguasai diri sendiri itu kekuatan sejati.', by: 'Lao Tzu' },
-  { type: 'tokoh', text: 'Kalau hidup sekadar hidup, babi di hutan juga hidup. Kalau bekerja sekadar bekerja, kera juga bekerja.', by: 'Buya Hamka' },
-  { type: 'tokoh', text: 'Bakat tanpa kerja keras bukan apa-apa.', by: 'Cristiano Ronaldo' },
-  { type: 'tokoh', text: 'Kita adalah apa yang kita lakukan berulang-ulang. Maka keunggulan bukanlah tindakan, melainkan kebiasaan.', by: 'Will Durant' },
-  { type: 'tokoh', text: 'Gantungkan cita-citamu setinggi langit!', by: 'Ir. Soekarno' },
-  { type: 'tokoh', text: 'Rantai kebiasaan terlalu ringan untuk dirasakan, sampai akhirnya terlalu berat untuk diputuskan.', by: 'Warren Buffett (mengutip Samuel Johnson)' },
-  { type: 'tokoh', text: 'Butuh 20 tahun untuk membangun reputasi dan lima menit untuk menghancurkannya. Kalau kamu memikirkan itu, kamu akan bertindak berbeda.', by: 'Warren Buffett' },
-  { type: 'tokoh', text: 'Seseorang bisa duduk berteduh hari ini karena ada orang yang menanam pohon sejak lama.', by: 'Warren Buffett' },
-  { type: 'tokoh', text: 'Investasi terpenting yang bisa kamu lakukan adalah investasi pada dirimu sendiri.', by: 'Warren Buffett' },
-  { type: 'tokoh', text: 'Seorang investor cukup melakukan sedikit hal dengan benar, asalkan ia menghindari kesalahan-kesalahan besar.', by: 'Warren Buffett' },
+  // ===== Tokoh (bahasa Inggris) =====
+  { type: 'tokoh', text: 'Only the disciplined ones in life are free. If you are undisciplined, you are a slave to your moods and your passions.', by: 'Eliud Kipchoge, marathon runner' },
+  { type: 'tokoh', text: 'Discipline equals freedom.', by: 'Jocko Willink, former Navy SEAL' },
+  { type: 'tokoh', text: 'You do not rise to the level of your goals. You fall to the level of your systems.', by: 'James Clear, Atomic Habits' },
+  { type: 'tokoh', text: 'Every action you take is a vote for the type of person you wish to become.', by: 'James Clear, Atomic Habits' },
+  { type: 'tokoh', text: 'Discipline is the bridge between goals and accomplishment.', by: 'Jim Rohn' },
+  { type: 'tokoh', text: 'I hated every minute of training, but I said, don\'t quit. Suffer now and live the rest of your life as a champion.', by: 'Muhammad Ali' },
+  { type: 'tokoh', text: 'I\'ve failed over and over and over again in my life. And that is why I succeed.', by: 'Michael Jordan' },
+  { type: 'tokoh', text: 'It\'s not whether you get knocked down, it\'s whether you get up.', by: 'Vince Lombardi, legendary NFL coach' },
+  { type: 'tokoh', text: 'No man is free who is not master of himself.', by: 'Epictetus' },
+  { type: 'tokoh', text: 'Most powerful is he who has himself in his own power.', by: 'Seneca' },
+  { type: 'tokoh', text: 'The first and best victory is to conquer self.', by: 'Plato' },
+  { type: 'tokoh', text: 'Mastering others is strength. Mastering yourself is true power.', by: 'Lao Tzu' },
+  { type: 'tokoh', text: 'If life is merely living, the wild boar in the forest lives too. If work is merely working, the ape works too.', by: 'Buya Hamka' },
+  { type: 'tokoh', text: 'Talent without working hard is nothing.', by: 'Cristiano Ronaldo' },
+  { type: 'tokoh', text: 'We are what we repeatedly do. Excellence, then, is not an act, but a habit.', by: 'Will Durant' },
+  { type: 'tokoh', text: 'Hang your dreams as high as the sky!', by: 'Sukarno' },
+  { type: 'tokoh', text: 'The chains of habit are too light to be felt until they are too heavy to be broken.', by: 'Warren Buffett (quoting Samuel Johnson)' },
+  { type: 'tokoh', text: 'It takes 20 years to build a reputation and five minutes to ruin it. If you think about that, you\'ll do things differently.', by: 'Warren Buffett' },
+  { type: 'tokoh', text: 'Someone\'s sitting in the shade today because someone planted a tree a long time ago.', by: 'Warren Buffett' },
+  { type: 'tokoh', text: 'The most important investment you can make is in yourself.', by: 'Warren Buffett' },
+  { type: 'tokoh', text: 'An investor needs to do very few things right as long as he or she avoids big mistakes.', by: 'Warren Buffett' },
 ];

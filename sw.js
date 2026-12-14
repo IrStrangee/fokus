@@ -1,5 +1,5 @@
 // Ganti VERSI setiap kali ada perubahan file, supaya HP mengambil versi terbaru.
-const VERSI = 'fokus-v2';
+const VERSI = 'focus-v3';
 const FILES = ['./', 'index.html', 'style.css', 'app.js', 'harian.js', 'quotes.js', 'manifest.json', 'icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', (e) => {
