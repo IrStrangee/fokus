@@ -187,3 +187,50 @@ nav.bottom button.active span { filter: none; opacity: 1; transform: translateY(
 #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 200; overflow: hidden; }
 #confetti i { position: absolute; top: -12px; width: 8px; height: 14px; border-radius: 2px; animation: fall linear forwards; }
 @keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }
+
+/* ===== Harian ===== */
+.cal-head .center h2 { margin: 0; color: var(--text); text-transform: none; letter-spacing: 0; font-size: 18px; }
+.cal-head .center .hint { margin: 2px 0 0; }
+.h-sum { display: flex; align-items: center; gap: 18px; margin-top: 14px; }
+.mini-ring { position: relative; width: 80px; height: 80px; flex: none; }
+.mini-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.mini-ring circle { fill: none; stroke-width: 8; }
+.mini-ring span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 17px; }
+.h-big { font-size: 22px; font-weight: 800; }
+.meta { color: var(--muted); font-size: 12px; }
+.h-item { display: block; width: 100%; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px;
+  margin-bottom: 8px; color: var(--text); font-family: inherit; font-size: 15px; text-align: left; }
+.h-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.streak { font-size: 12px; color: var(--amber); font-weight: 600; }
+.seg { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 6px; }
+.seg button { padding: 9px 4px; border-radius: 10px; border: 1px solid var(--line); background: rgba(255,255,255,.03); color: var(--muted);
+  font-size: 13px; font-family: inherit; cursor: pointer; transition: .15s; }
+.seg button.on { color: #fff; font-weight: 600; border-color: transparent; }
+.seg .s-jamaah.on { background: #059669; }
+.seg .s-sendiri.on { background: #2563eb; }
+.seg .s-telat.on { background: #d97706; }
+.seg .s-lewat.on { background: #dc2626; }
+.seg .s-opt.on { background: linear-gradient(135deg, var(--green), var(--violet)); }
+.h-cek { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+.h-cek b { flex: 1; font-weight: 600; }
+.h-cek .box { width: 24px; height: 24px; border-radius: 8px; border: 2px solid var(--muted); flex: none; display: flex; align-items: center; justify-content: center; transition: .15s; }
+.h-cek.on { border-color: rgba(52,211,153,.4); background: rgba(52,211,153,.08); }
+.h-cek.on .box { background: var(--green); border-color: var(--green); }
+.h-cek.on .box::after { content: "✓"; color: #0b0f1a; font-weight: 900; font-size: 14px; }
+.hm-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.hm-cell { aspect-ratio: 1; border-radius: 10px; border: 2px solid transparent; background: rgba(255,255,255,.04); color: var(--text);
+  font-size: 12px; font-family: inherit; cursor: pointer; }
+.hm-cell.empty { background: none; cursor: default; }
+.hm-cell.sel { border-color: #fff; }
+.insight { padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 14px; line-height: 1.5; }
+.insight:last-child { border: none; }
+.insight .up { color: var(--green); }
+/* Atur checklist */
+.cl-row { display: flex; align-items: center; gap: 4px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 8px 8px 8px 12px; margin-bottom: 6px; }
+.cl-name { flex: 1; cursor: pointer; font-size: 14px; }
+.cl-name .meta { display: block; }
+.cl-row button { background: none; border: none; color: var(--muted); font-size: 16px; padding: 6px 8px; cursor: pointer; }
+input[type=text] { width: 100%; background: rgba(255,255,255,.06); border: 1px solid var(--line); border-radius: 12px; color: var(--text);
+  padding: 12px; font-size: 16px; font-family: inherit; margin-top: 6px; }
+nav.bottom button { min-width: 56px; }
+.mini-ring .ring-fg { filter: none; }

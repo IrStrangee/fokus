@@ -58,6 +58,53 @@
       <button class="btn ghost" id="btnRelapse">Kebobolan</button>
     </section>
 
+    <!-- ================= HARIAN ================= -->
+    <section class="tab" id="tab-harian">
+      <div class="cal-head">
+        <button class="icon-btn" id="hPrev">‹</button>
+        <div class="center"><h2 id="hDate"></h2><div class="hint" id="hSub"></div></div>
+        <button class="icon-btn" id="hNext">›</button>
+      </div>
+
+      <div class="card h-sum">
+        <div class="mini-ring">
+          <svg viewBox="0 0 80 80">
+            <defs>
+              <linearGradient id="grad2" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#34d399"/>
+                <stop offset="100%" stop-color="#8b5cf6"/>
+              </linearGradient>
+            </defs>
+            <circle class="ring-bg" cx="40" cy="40" r="34"/>
+            <circle class="ring-fg" id="hRingFg" style="stroke:url(#grad2)" cx="40" cy="40" r="34"/>
+          </svg>
+          <span id="hCount">0/0</span>
+        </div>
+        <div>
+          <div class="h-big"><span id="hSholatStreak">0</span> hari 🔥</div>
+          <div class="hint">sholat 5 waktu lengkap berturut-turut</div>
+          <div class="meta" id="hAllMsg"></div>
+        </div>
+      </div>
+
+      <div id="hSholatBox">
+        <h2>🕌 Sholat</h2>
+        <div id="hSholat"></div>
+      </div>
+      <div id="hRutinBox">
+        <h2>✨ Rutinitas</h2>
+        <div id="hRutin"></div>
+      </div>
+
+      <h2>28 hari terakhir</h2>
+      <div class="cal-dow"><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span><span>Min</span></div>
+      <div class="hm-grid" id="hHeat"></div>
+      <p class="hint center">Makin hijau = makin lengkap. Ketuk tanggal untuk mengisi hari itu.</p>
+
+      <h2>💡 Insight</h2>
+      <div class="card" id="hInsight"></div>
+    </section>
+
     <!-- ================= KALENDER ================= -->
     <section class="tab" id="tab-cal">
       <div class="cal-head">
@@ -94,6 +141,23 @@
       <p class="hint">Satu aktivitas per baris.</p>
       <textarea id="setActs" rows="5"></textarea>
 
+      <h2>Checklist harian</h2>
+      <p class="hint">Ketuk nama untuk mengganti. Panah untuk mengubah urutan.</p>
+      <div id="clList"></div>
+      <div class="card">
+        <h3>➕ Tambah kegiatan</h3>
+        <input type="text" id="clName" placeholder="Misal: Tilawah 1 halaman">
+        <select id="clType">
+          <option value="cek">Centang (sudah / belum)</option>
+          <option value="pilihan">Pilihan (beberapa opsi)</option>
+          <option value="sholat">Status sholat (berjamaah/sendiri/telat)</option>
+        </select>
+        <div id="clOptWrap" style="display:none">
+          <input type="text" id="clOpts" placeholder="Pilihan, pisahkan dengan koma. Misal: Lari, Push-up, Jalan">
+        </div>
+        <button class="btn primary" id="clAdd" style="margin-top:10px">Tambah</button>
+      </div>
+
       <h2>Lainnya</h2>
       <label class="row">Durasi timer godaan
         <select id="setTimer">
@@ -122,6 +186,7 @@
 
   <nav class="bottom">
     <button data-tab="home" class="active"><span>🏠</span>Beranda</button>
+    <button data-tab="harian"><span>✅</span>Harian</button>
     <button data-tab="cal"><span>📅</span>Kalender</button>
     <button data-tab="log"><span>📊</span>Riwayat</button>
     <button data-tab="set"><span>⚙️</span>Atur</button>
@@ -218,5 +283,6 @@
 
   <script src="quotes.js"></script>
   <script src="app.js"></script>
+  <script src="harian.js"></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 // ===================== Fokus — app.js =====================
 // Semua data disimpan di localStorage (hanya di HP ini).
 
-const VERSI_APP = '1.0';
+const VERSI_APP = '1.1';
 const KEY = 'fokus.v1';
 const HARI = 86400000; // 1 hari dalam milidetik
 const MILESTONES = [1, 3, 7, 14, 21, 30, 45, 60, 90, 120, 180, 270, 365, 500, 730, 1000];
@@ -69,6 +69,7 @@ document.querySelectorAll('nav.bottom button').forEach((b) => {
 function showTab(name) {
   document.querySelectorAll('nav.bottom button').forEach((b) => b.classList.toggle('active', b.dataset.tab === name));
   document.querySelectorAll('.tab').forEach((t) => t.classList.toggle('active', t.id === 'tab-' + name));
+  if (name === 'harian') renderHarian();
   if (name === 'cal') renderCalendar();
   if (name === 'log') renderLog();
   if (name === 'set') renderSettings();
@@ -377,6 +378,7 @@ function renderSettings() {
   $('setIslami').checked = S.showIslami;
   $('setStart').value = toInput(S.start);
   $('versionLabel').textContent = 'Fokus v' + VERSI_APP;
+  renderChecklistSettings();
 }
 $('btnSaveSet').onclick = () => {
   S.reasons = lines($('setReasons').value);
