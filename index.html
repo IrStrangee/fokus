@@ -69,6 +69,8 @@
         <button class="icon-btn" id="hNext">›</button>
       </div>
 
+      <div class="card q-card" id="qCard"></div>
+
       <div class="card h-sum">
         <div class="mini-ring">
           <svg viewBox="0 0 80 80">
@@ -142,7 +144,7 @@
       <div id="clList"></div>
       <div class="card">
         <h3>➕ Add an activity</h3>
-        <input type="text" id="clName" placeholder="e.g. Read 1 page of Qur'an">
+        <input type="text" id="clName" placeholder="e.g. Evening walk">
         <select id="clType">
           <option value="cek">Checkbox (done / not done)</option>
           <option value="pilihan">Choice (a few options)</option>
@@ -152,6 +154,18 @@
           <input type="text" id="clOpts" placeholder="Options, comma-separated. e.g. Run, Push-ups, Walk">
         </div>
         <button class="btn primary" id="clAdd" style="margin-top:10px">Add</button>
+      </div>
+
+      <h2>Qur'an</h2>
+      <p class="hint">Already partway through? Set where to continue. Juz picks its first 'ain.</p>
+      <div class="card">
+        <label class="row">Jump to juz
+          <select id="qSetJuz"></select>
+        </label>
+        <label class="row">Next 'ain (1–556)
+          <input type="number" id="qSetAin" min="1" max="556" inputmode="numeric" style="width:90px">
+        </label>
+        <button class="btn primary" id="qSetSave">Set</button>
       </div>
 
       <h2>More</h2>
@@ -177,6 +191,7 @@
       <label class="btn file">⬆️ Restore from backup<input type="file" id="fileRestore" accept="application/json"></label>
       <button class="btn danger" id="btnWipe">Erase all data</button>
       <p class="hint center" id="versionLabel"></p>
+      <p class="hint center" style="font-size:11px">Qur'an text &amp; font: KFGQPC Hafs (King Fahd Complex, Madinah), unmodified.<br>'Ain index: quran-meta (MIT).</p>
     </section>
   </main>
 
@@ -276,11 +291,27 @@
     </div>
   </div>
 
+  <!-- ================= QUR'AN READER ================= -->
+  <div class="reader" id="reader">
+    <div class="q-top">
+      <button class="icon-btn" id="qBack">‹</button>
+      <b id="qTitle"></b>
+      <div class="q-size"><button id="qMinus">A−</button><button id="qPlus">A+</button></div>
+    </div>
+    <div class="q-scroll" id="qScroll"><div id="qBody"></div></div>
+    <div class="q-stop" id="qStop">
+      <span id="qStopLbl"></span>
+      <button class="btn primary" id="qStopBtn">🔖 Stop here</button>
+    </div>
+  </div>
+
   <div class="toast" id="toast"></div>
   <div id="confetti"></div>
 
   <script src="quotes.js"></script>
   <script src="app.js"></script>
   <script src="harian.js"></script>
+  <script src="quran-meta.js"></script>
+  <script src="quran.js"></script>
 </body>
 </html>

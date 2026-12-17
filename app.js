@@ -1,7 +1,7 @@
 // ===================== Focus — app.js =====================
 // Semua data disimpan di localStorage (hanya di HP ini).
 
-const VERSI_APP = '1.2';
+const VERSI_APP = '1.3';
 const KEY = 'fokus.v1'; // jangan diganti: data lama tersimpan dengan nama ini
 const HARI = 86400000; // 1 hari dalam milidetik
 const MILESTONES = [1, 3, 7, 14, 21, 30, 45, 60, 90, 120, 180, 270, 365, 500, 730, 1000];
@@ -87,7 +87,7 @@ function showTab(name) {
   if (name === 'harian') renderHarian();
   if (name === 'cal') renderCalendar();
   if (name === 'log') renderLog();
-  if (name === 'set') renderSettings();
+  if (name === 'set') { renderSettings(); renderQuranSettings(); }
   window.scrollTo(0, 0);
 }
 function openOv(id) { $(id).classList.add('show'); }

@@ -140,6 +140,7 @@ function renderHarian() {
 
   renderHeatmap(today);
   renderInsight(today);
+  renderQuranCard();
 }
 $('hPrev').onclick = () => { hDay = shiftDay(hDay, -1); renderHarian(); };
 $('hNext').onclick = () => { hDay = shiftDay(hDay, 1); renderHarian(); };
