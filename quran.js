@@ -8,11 +8,14 @@ const AR_DIGIT = '٠١٢٣٤٥٦٧٨٩';
 const toAr = (n) => String(n).replace(/\d/g, (d) => AR_DIGIT[d]);
 
 let QTEXT = null;          // teks dimuat saat reader pertama kali dibuka
+let QTAJ = null;           // data warna tajwid (dimuat kalau 🎨 menyala)
 let qSel = null;           // ayat yang sedang dipilih (id absolut)
 let qLastAin = 0;          // 'ain terakhir yang tampil di reader
 
 function ensureQuran() {
   if (!S.quran) S.quran = { next: 1, log: {}, bookmark: null, size: 26, khatam: 0 };
+  if (S.quran.tajwid === undefined) S.quran.tajwid = true;
+  if (S.quran.guide === undefined) S.quran.guide = true;
   return S.quran;
 }
 
@@ -95,6 +98,97 @@ async function loadText() {
 }
 function textOf(id) { const [s, a] = surahOf(id); return QTEXT[s - 1][a - 1]; }
 
+// ---------- Warna tajwid & waqaf ----------
+// Data: anotasi tajwid Quran.ws (CC BY 4.0), dipetakan ke teks KFGQPC (posisi per code point).
+// Indeks warna: 0 ungu (ghunnah/idgham bighunnah/mad lazim), 1 biru muda (iqlab/mad wajib),
+// 2 hijau (ikhfa/mad jaiz/mad shilah), 3 merah (idgham bilaghunnah), 4 biru (qalqalah), 5 abu-abu (tidak dibaca)
+async function loadTajwid() {
+  if (QTAJ) return QTAJ;
+  const r = await fetch('quran-tajweed.json');
+  if (!r.ok) throw new Error('load');
+  QTAJ = await r.json();
+  return QTAJ;
+}
+const WAQF_COL = { '\u06D6': 2, '\u06D7': 3, '\u06D8': 3, '\u06D9': 2, '\u06DA': 4, '\u06DB': 4 };
+const NO_JOIN_AFTER = new Set('ءآأؤإاةدذرزوٱ');
+const isMark = (c) => /\p{Mn}/u.test(c) && !(c in WAQF_COL);
+const isLetter = (c) => /\p{Lo}/u.test(c);
+
+// Warnai satu ayat. Potongan warna selalu satu huruf utuh beserta harakatnya,
+// dan sambungan huruf dijaga dengan zero-width joiner supaya kata tidak "putus".
+function colorize(text, runs) {
+  const cp = Array.from(text), n = cp.length, col = new Array(n).fill(-1);
+  if (runs) for (const [a, b, c] of runs) for (let k = a; k < b && k < n; k++) col[k] = c;
+  for (let k = 0; k < n; k++) if (cp[k] in WAQF_COL) col[k] = WAQF_COL[cp[k]];
+  if (!col.some((c) => c >= 0)) return esc(text);
+  const cl = [];
+  for (let i = 0; i < n;) {
+    let j = i + 1;
+    if (!(cp[i] in WAQF_COL)) while (j < n && isMark(cp[j])) j++;
+    let c = -1;
+    for (let k = i; k < j; k++) if (col[k] >= 0) { c = col[k]; break; }
+    cl.push({ t: cp.slice(i, j).join(''), c, b: cp[i] });
+    i = j;
+  }
+  const rs = [];
+  for (const x of cl) {
+    const last = rs[rs.length - 1];
+    if (last && last.c === x.c) { last.t += x.t; last.lb = x.b; } else rs.push({ t: x.t, c: x.c, fb: x.b, lb: x.b });
+  }
+  const joins = (a, b) => isLetter(a) && isLetter(b) && !NO_JOIN_AFTER.has(a) && b !== 'ء';
+  let out = '';
+  rs.forEach((r, k) => {
+    const pre = k && joins(rs[k - 1].lb, r.fb) ? '\u200D' : '';
+    const post = k + 1 < rs.length && joins(r.lb, rs[k + 1].fb) ? '\u200D' : '';
+    const body = pre + esc(r.t) + post;
+    out += r.c >= 0 ? `<span class="tj${r.c}">${body}</span>` : body;
+  });
+  return out;
+}
+function ayahText(id) {
+  const [s, a] = surahOf(id);
+  const runs = ensureQuran().tajwid && QTAJ ? QTAJ[s - 1][a - 1] : null;
+  return colorize(QTEXT[s - 1][a - 1], runs);
+}
+function ayahInner(id) { return `${ayahText(id)} <span class="q-num">﴿${toAr(surahOf(id)[1])}﴾</span>`; }
+
+// Kartu pengingat waqaf (+ legenda warna tajwid kalau 🎨 menyala)
+function guideHtml() {
+  const leg = ensureQuran().tajwid ? `<div class="leg">
+    <span><i class="b0"></i>Ghunnah · Idgham bighunnah · Mad lazim</span>
+    <span><i class="b3"></i>Idgham bilaghunnah</span>
+    <span><i class="b2"></i>Ikhfa · Mad jaiz</span>
+    <span><i class="b1"></i>Iqlab · Mad wajib</span>
+    <span><i class="b4"></i>Qalqalah</span>
+    <span><i class="b5"></i>Not pronounced</span></div>` : '';
+  return `<div class="q-guide" id="qGuide">
+    <h3>Waqaf reminder</h3>
+    <div class="wq">
+      <b class="tj3">قلى</b><span>Better to stop</span>
+      <b class="tj4">ج</b><span>You may stop</span>
+      <b class="tj2">صلى</b><span>May stop, better to continue</span>
+      <b class="tj2">لا</b><span>Don't stop here (mid-ayah)</span>
+    </div>
+    <div class="wq small">
+      <b class="tj3">مـ</b><span>Must stop</span>
+      <b class="tj4">∴</b><span>Two of these: stop at one only</span>
+    </div>${leg}
+    <button class="btn" id="qGuideOk">Got it ✓</button>
+  </div>`;
+}
+function showGuide(on) {
+  const g = $('qGuide');
+  if (g) g.remove();
+  $('qInfo').classList.toggle('on', on);
+  if (!on) return;
+  $('qBody').insertAdjacentHTML('afterbegin', guideHtml());
+  $('qGuideOk').onclick = () => {
+    const q = ensureQuran();
+    if (q.guide) toast('Hidden. Tap ⓘ anytime to see it again.');
+    q.guide = false; save(); showGuide(false);
+  };
+}
+
 function ainHtml(n) {
   const [a, b] = ainRange(n);
   let h = `<div class="q-ain" data-ain="${n}"><div class="q-ainhead">'Ain ${n} · ${ainLabel(n)} · Juz ${juzOf(a)}</div>`;
@@ -102,11 +196,11 @@ function ainHtml(n) {
   if (x === 1) {
     h += `<div class="q-surah"><span class="ar">${QMETA.nameAr[s - 1]}</span><small>${QMETA.nameEn[s - 1]} · ${QMETA.surahLen[s - 1]} ayat</small></div>`;
     // Basmalah diambil dari Al-Fatihah ayat 1 (bukan diketik ulang). At-Taubah tanpa basmalah.
-    if (s !== 1 && s !== 9) h += `<div class="q-basmalah ar">${QTEXT[0][0]}</div>`;
+    if (s !== 1 && s !== 9) h += `<div class="q-basmalah ar" data-id="1">${ayahText(1)}</div>`;
   }
   h += '<div class="q-text ar">';
   for (let id = a; id <= b; id++) {
-    h += `<span class="q-aya" data-id="${id}">${textOf(id)} <span class="q-num">﴿${toAr(surahOf(id)[1])}﴾</span></span> `;
+    h += `<span class="q-aya" data-id="${id}">${ayahInner(id)}</span> `;
   }
   return h + '</div></div>';
 }
@@ -145,8 +239,11 @@ async function openReader() {
     $('qBody').innerHTML = '<p class="hint center" style="margin-top:40px">Could not load the text. Check your connection and try again.</p>';
     return;
   }
+  if (q.tajwid) { try { await loadTajwid(); } catch { /* tanpa warna kalau gagal dimuat */ } }
+  $('qTajwid').classList.toggle('on', q.tajwid);
   $('qBody').innerHTML = '';
   appendAin(q.next);
+  showGuide(q.guide);
   $('qScroll').scrollTop = 0;
   if (q.bookmark && q.bookmark.ain === q.next) {
     const el = $('qBody').querySelector(`.q-aya[data-id="${q.bookmark.id}"]`);
@@ -198,6 +295,26 @@ function setSize(d) {
   $('qBody').style.fontSize = q.size + 'px';
   save();
 }
+// 🎨 nyalakan/matikan warna tajwid (tanda waqaf tetap berwarna)
+function rerenderText() {
+  $('qBody').querySelectorAll('.q-aya').forEach((el) => (el.innerHTML = ayahInner(+el.dataset.id)));
+  $('qBody').querySelectorAll('.q-basmalah').forEach((el) => (el.innerHTML = ayahText(1)));
+  if ($('qGuide')) showGuide(true);
+}
+$('qTajwid').onclick = async () => {
+  const q = ensureQuran();
+  q.tajwid = !q.tajwid; save();
+  $('qTajwid').classList.toggle('on', q.tajwid);
+  if (q.tajwid) { try { await loadTajwid(); } catch { toast('Could not load tajweed colours'); } }
+  if (QTEXT && !$('reader').classList.contains('sum')) rerenderText();
+  toast(q.tajwid ? '🎨 Tajweed colours on' : 'Tajweed colours off');
+};
+$('qInfo').onclick = () => {
+  if ($('reader').classList.contains('sum')) return;
+  const on = !$('qGuide');
+  showGuide(on);
+  if (on) $('qScroll').scrollTop = 0;
+};
 $('qMinus').onclick = () => setSize(-2);
 $('qPlus').onclick = () => setSize(2);
 $('qBack').onclick = closeReader;

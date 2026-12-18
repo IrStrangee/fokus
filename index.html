@@ -191,7 +191,7 @@
       <label class="btn file">⬆️ Restore from backup<input type="file" id="fileRestore" accept="application/json"></label>
       <button class="btn danger" id="btnWipe">Erase all data</button>
       <p class="hint center" id="versionLabel"></p>
-      <p class="hint center" style="font-size:11px">Qur'an text &amp; font: KFGQPC Hafs (King Fahd Complex, Madinah), unmodified.<br>'Ain index: quran-meta (MIT).</p>
+      <p class="hint center" style="font-size:11px">Qur'an text &amp; font: KFGQPC Hafs (King Fahd Complex, Madinah), unmodified.<br>'Ain index: quran-meta (MIT).<br>Tajweed: Quran.ws tajweed annotations (CC BY 4.0), re-indexed to the KFGQPC text, colours by Focus.</p>
     </section>
   </main>
 
@@ -291,12 +291,31 @@
     </div>
   </div>
 
+  <!-- ================= WHAT'S ON YOUR MIND ================= -->
+  <button class="fab" id="fab" aria-label="Add a note">+<b id="fabCount" style="display:none">0</b></button>
+  <div class="overlay" id="ovMind">
+    <div class="sheet mind">
+      <div class="mind-head"><h1>💭 What's on your mind?</h1><button class="icon-btn" id="mindClose">✕</button></div>
+      <div class="mind-row">
+        <input type="text" id="mindInput" placeholder="Type it before you forget…" enterkeyhint="done" autocomplete="off">
+        <button class="btn primary" id="mindAdd">Add</button>
+      </div>
+      <p class="hint">Saved to the tab you're on. Sort it later with 🏠 ☕ 🏢.</p>
+      <div class="ptabs" id="mindTabs"></div>
+      <div id="mindList"></div>
+      <div id="mindDoneBox">
+        <button class="dn" id="mindDoneHead"></button>
+        <div id="mindDone"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- ================= QUR'AN READER ================= -->
   <div class="reader" id="reader">
     <div class="q-top">
       <button class="icon-btn" id="qBack">‹</button>
       <b id="qTitle"></b>
-      <div class="q-size"><button id="qMinus">A−</button><button id="qPlus">A+</button></div>
+      <div class="q-size"><button id="qTajwid" aria-label="Tajweed colours">🎨</button><button id="qInfo" aria-label="Reading guide">ⓘ</button><button id="qMinus">A−</button><button id="qPlus">A+</button></div>
     </div>
     <div class="q-scroll" id="qScroll"><div id="qBody"></div></div>
     <div class="q-stop" id="qStop">
@@ -313,5 +332,6 @@
   <script src="harian.js"></script>
   <script src="quran-meta.js"></script>
   <script src="quran.js"></script>
+  <script src="notes.js"></script>
 </body>
 </html>

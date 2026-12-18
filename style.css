@@ -276,3 +276,47 @@ nav.bottom button.active svg { transform: translateY(-2px); }
 .q-ringtxt span { font-size: 13px; color: var(--muted); }
 .reader.sum .q-size { visibility: hidden; }
 label.row input[type=number] { width: 90px; margin: 0; text-align: center; }
+
+/* ===== What's on your mind ===== */
+main { padding-bottom: 70px; }
+.fab { position: fixed; right: max(16px, calc(50vw - 240px + 16px)); bottom: calc(84px + env(safe-area-inset-bottom)); width: 52px; height: 52px; border-radius: 50%;
+  border: none; background: var(--accent); color: #fff; font-size: 30px; line-height: 1; padding: 0 0 3px; box-shadow: 0 8px 22px rgba(230, 69, 83, .4); z-index: 40; cursor: pointer; }
+.fab:active { transform: scale(.93); }
+.fab b { position: absolute; top: -5px; right: -5px; background: #fff; color: var(--accent); font-size: 12px; line-height: 20px; min-width: 20px; height: 20px;
+  padding: 0 5px; border-radius: 10px; box-shadow: var(--shadow); }
+.mind-head { display: flex; justify-content: space-between; align-items: center; }
+.mind-head h1 { margin: 0; }
+.mind-row { display: flex; gap: 8px; margin-top: 14px; }
+.mind-row input { flex: 1; margin: 0; padding: 13px 14px; font-size: 16px; }
+.mind-row .btn { width: auto; padding: 0 16px; }
+.mind .hint { margin: 8px 0 0; }
+.ptabs { display: flex; gap: 6px; margin: 14px 0 10px; }
+.ptabs button { flex: 1; padding: 9px 0; border-radius: 12px; border: none; background: var(--soft); font: 600 13px -apple-system, sans-serif; color: var(--muted); white-space: nowrap; }
+.ptabs button.on { background: var(--accent); color: #fff; }
+.ptabs i { font-style: normal; opacity: .75; margin-left: 4px; }
+.it { background: var(--card); border-radius: 14px; padding: 12px 10px 12px 14px; margin-bottom: 8px; box-shadow: var(--shadow); display: flex; gap: 10px; align-items: flex-start; }
+.it .c { width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--line); background: none; flex: none; padding: 0; margin-top: 1px; }
+.it .tx { flex: 1; font-size: 15px; line-height: 1.45; word-break: break-word; }
+.it .mv { display: flex; gap: 6px; margin-top: 8px; }
+.it .mv button { font-size: 15px; padding: 4px 12px; border-radius: 10px; border: none; background: var(--soft); }
+.it .mv button.on { background: rgba(230, 69, 83, .14); box-shadow: inset 0 0 0 1.5px rgba(230, 69, 83, .5); }
+.it .del { border: none; background: none; color: var(--muted); font-size: 20px; line-height: 1; padding: 0 4px; opacity: .6; }
+.it.done .tx { text-decoration: line-through; color: var(--muted); }
+.it.done .c { background: var(--green); border-color: var(--green); }
+.dn { display: flex; justify-content: space-between; width: 100%; border: none; background: none; padding: 0; font: 800 12px -apple-system, sans-serif; color: var(--muted);
+  margin: 16px 0 8px; text-transform: uppercase; letter-spacing: .08em; }
+.dn span { color: var(--accent); }
+
+/* ===== Tajwid & panduan waqaf ===== */
+.q-size button.on { background: rgba(230, 69, 83, .12); border-color: rgba(230, 69, 83, .4); color: var(--accent); }
+.q-guide { background: var(--card); border-radius: 16px; box-shadow: var(--shadow); padding: 12px 14px; margin: 4px 0 14px; font-size: 13px; }
+.q-guide h3 { font-size: 13px; margin: 0 0 8px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.q-guide .wq { display: grid; grid-template-columns: 44px 1fr; align-items: center; row-gap: 4px; }
+.q-guide .wq b { font-family: 'Hafs', serif; font-size: 20px; text-align: center; line-height: 1.5; }
+.q-guide .wq.small { margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--line); color: var(--muted); }
+.q-guide .wq.small b { font-size: 17px; }
+.q-guide .leg { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+.q-guide .leg i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; vertical-align: -1px; }
+.q-guide .btn { margin-top: 10px; padding: 10px; font-size: 14px; }
+.tj0 { color: #d41ccf; } .tj1 { color: #0fb3c6; } .tj2 { color: #2aa52a; } .tj3 { color: #e0262b; } .tj4 { color: #2b2bd9; } .tj5 { color: #a3a3a3; }
+.b0 { background: #d41ccf; } .b1 { background: #0fb3c6; } .b2 { background: #2aa52a; } .b3 { background: #e0262b; } .b4 { background: #2b2bd9; } .b5 { background: #a3a3a3; }

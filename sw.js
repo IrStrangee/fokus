@@ -1,6 +1,6 @@
 // Ganti VERSI setiap kali ada perubahan file, supaya HP mengambil versi terbaru.
-const VERSI = 'focus-v4';
-const FILES = ['./', 'index.html', 'style.css', 'app.js', 'harian.js', 'quran.js', 'quran-meta.js', 'quran-text.json', 'fonts/hafs.18.woff2', 'quotes.js', 'manifest.json', 'icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
+const VERSI = 'focus-v5';
+const FILES = ['./', 'index.html', 'style.css', 'app.js', 'harian.js', 'quran.js', 'quran-meta.js', 'quran-text.json', 'quran-tajweed.json', 'notes.js', 'fonts/hafs.18.woff2', 'quotes.js', 'manifest.json', 'icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSI).then((c) => c.addAll(FILES)));
