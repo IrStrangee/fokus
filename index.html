@@ -185,8 +185,31 @@
       </label>
       <button class="btn primary" id="btnSaveSet">Save</button>
 
+      <h2>Sync notes</h2>
+      <div class="card" id="syncBox">
+        <p class="hint" style="margin-top:0">Keep <b>What's on your mind</b> the same on your iPhone and MacBook. Only notes are synced, through a secret Gist on your GitHub. Everything else stays on this device.</p>
+        <div id="syncOff">
+          <input type="password" id="syncToken" placeholder="Paste your GitHub token (github_pat_…)" autocomplete="off">
+          <button class="btn primary" id="syncConnect" style="margin-top:10px">Connect</button>
+          <details class="howto"><summary>How to get a token</summary>
+            <ol>
+              <li>On github.com: your photo → <b>Settings</b> → <b>Developer settings</b> → <b>Personal access tokens</b> → <b>Fine-grained tokens</b> → <b>Generate new token</b>.</li>
+              <li>Name: <i>Focus notes</i>. Expiration: 1 year.</li>
+              <li>Under <b>Permissions → Account permissions</b>, set <b>Gists</b> to <b>Read and write</b>. Leave everything else as is.</li>
+              <li><b>Generate token</b>, copy it, paste it here. Use the same token on your MacBook.</li>
+            </ol>
+            <p>Don't put passwords or account numbers in notes. Lost a device? Delete the token on GitHub and access stops.</p>
+          </details>
+        </div>
+        <div id="syncOn" style="display:none">
+          <p id="syncStatus" style="margin:0 0 10px"></p>
+          <button class="btn" id="syncNowBtn">Sync now</button>
+          <button class="btn ghost" id="syncDisconnect" style="margin-top:6px">Disconnect this device</button>
+        </div>
+      </div>
+
       <h2>Data</h2>
-      <p class="hint">Your data lives only on this phone. Back it up now and then.</p>
+      <p class="hint">Your data lives only on this device (notes can sync above). Back it up now and then.</p>
       <button class="btn" id="btnBackup">⬇️ Back up (JSON)</button>
       <label class="btn file">⬆️ Restore from backup<input type="file" id="fileRestore" accept="application/json"></label>
       <button class="btn danger" id="btnWipe">Erase all data</button>
@@ -300,7 +323,8 @@
         <input type="text" id="mindInput" placeholder="Type it before you forget…" enterkeyhint="done" autocomplete="off">
         <button class="btn primary" id="mindAdd">Add</button>
       </div>
-      <p class="hint">Saved to the tab you're on. Sort it later with 🏠 ☕ 🏢.</p>
+      <p class="hint mind-hint">Saved to the tab you're on. Sort it later with 🏠 ☕ 🏢.<span class="kbd"> Press N anywhere to open this, Esc to close.</span></p>
+      <div class="mind-sync" id="mindSync"></div>
       <div class="ptabs" id="mindTabs"></div>
       <div id="mindList"></div>
       <div id="mindDoneBox">

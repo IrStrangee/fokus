@@ -119,7 +119,7 @@ main { max-width: 480px; margin: 0 auto; padding: 0 18px; }
 .bar .fill { height: 100%; background: linear-gradient(90deg, var(--peach), var(--accent)); border-radius: 4px; transition: width .6s; }
 
 /* Forms */
-textarea, input[type=datetime-local], input[type=text], input[type=number], select {
+textarea, input[type=datetime-local], input[type=text], input[type=password], input[type=number], select {
   width: 100%; background: var(--card); border: 1px solid var(--line); border-radius: 12px; color: var(--text);
   padding: 12px; font-size: 16px; font-family: inherit; margin-top: 6px; }
 label.col { display: block; margin: 14px 0; font-size: 14px; font-weight: 600; }
@@ -320,3 +320,28 @@ main { padding-bottom: 70px; }
 .q-guide .btn { margin-top: 10px; padding: 10px; font-size: 14px; }
 .tj0 { color: #d41ccf; } .tj1 { color: #0fb3c6; } .tj2 { color: #2aa52a; } .tj3 { color: #e0262b; } .tj4 { color: #2b2bd9; } .tj5 { color: #a3a3a3; }
 .b0 { background: #d41ccf; } .b1 { background: #0fb3c6; } .b2 { background: #2aa52a; } .b3 { background: #e0262b; } .b4 { background: #2b2bd9; } .b5 { background: #a3a3a3; }
+
+/* ===== Sinkron & tampilan laptop ===== */
+.mind-sync { font-size: 12px; color: var(--muted); margin-top: 6px; min-height: 2px; }
+.mind-sync .err, #syncStatus .err { color: var(--accent); }
+.kbd { display: none; }
+#syncToken { margin: 0; }
+.howto { margin-top: 12px; font-size: 13px; color: var(--muted); }
+.howto summary { cursor: pointer; color: var(--accent); font-weight: 700; }
+.howto ol { padding-left: 18px; line-height: 1.5; }
+.howto li { margin-bottom: 6px; }
+@media (min-width: 900px) {
+  .kbd { display: inline; }
+  .overlay#ovMind { align-items: center; }
+  #ovMind .sheet { max-width: 1100px; width: 94vw; border-radius: 22px; max-height: 88vh; }
+  .board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 16px; align-items: start; }
+  .board .col { background: var(--soft); border-radius: 16px; padding: 10px; min-height: 120px; }
+  .board h4 { margin: 4px 4px 10px; font-size: 14px; }
+  .board h4 i { font-style: normal; color: var(--muted); font-weight: 600; margin-left: 4px; }
+  .board .hint { margin: 16px 0; }
+  .board .it { padding: 10px 8px 10px 10px; }
+  .board .it .tx { font-size: 14px; }
+  .board .it .mv button { padding: 3px 9px; font-size: 13px; }
+  .fab::after { content: 'N'; position: absolute; left: -26px; top: 16px; font: 700 11px -apple-system, sans-serif; color: var(--muted);
+    background: var(--card); border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px; }
+}
