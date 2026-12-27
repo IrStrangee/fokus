@@ -268,3 +268,8 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) sync
 renderFab();
 renderSyncSettings();
 syncNow();
+
+// MacBook: kalau Focus dibuka sebagai aplikasi (Add to Dock) di layar lebar,
+// kotak catatan langsung terbuka supaya bisa langsung mengetik.
+const asApp = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+if (asApp && wideMq.matches && S) openMind();
