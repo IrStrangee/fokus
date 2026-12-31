@@ -345,3 +345,27 @@ main { padding-bottom: 70px; }
   .fab::after { content: 'N'; position: absolute; left: -26px; top: 16px; font: 700 11px -apple-system, sans-serif; color: var(--muted);
     background: var(--card); border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px; }
 }
+
+/* ===== Rutinitas pagi/malam & alat gigi ===== */
+.chips { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.chips-sub { font-size: 11px; color: var(--muted); font-weight: 800; text-transform: uppercase; letter-spacing: .06em; margin: 10px 0 6px; }
+.chip { display: flex; align-items: center; gap: 8px; padding: 9px 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--soft);
+  font: 14px inherit; font-family: inherit; color: var(--text); text-align: left; cursor: pointer; transition: .15s; }
+.chip i { width: 20px; height: 20px; border-radius: 7px; border: 2px solid var(--line); flex: none; display: flex; align-items: center; justify-content: center; font-style: normal; background: var(--card); }
+.chip span { line-height: 1.15; color: var(--text); }
+.chip small { display: block; font-size: 11px; color: var(--muted); }
+.chip small.out { color: var(--accent); font-weight: 700; }
+.chip.on { background: #fde8ea; border-color: rgba(230, 69, 83, .3); }
+.chip.on span { font-weight: 600; }
+.chip.on i { background: var(--accent); border-color: var(--accent); }
+.chip.on i::after { content: "✓"; color: #fff; font-weight: 900; font-size: 12px; }
+.kit-card { padding: 6px 16px; }
+.kit { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.kit:last-child { border: 0; }
+.kit .n { flex: 1; }
+.kit b { font-size: 15px; }
+.kit .bar { height: 7px; border-radius: 9px; background: var(--soft); margin-top: 6px; overflow: hidden; }
+.kit .bar div { height: 100%; background: var(--accent); border-radius: 9px; }
+.kit .left { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.kit.out .left { color: var(--accent); font-weight: 700; }
+.kit button { border: 1px solid var(--line); background: var(--card); border-radius: 10px; padding: 7px 10px; font: 600 12px inherit; font-family: inherit; color: var(--text); cursor: pointer; }

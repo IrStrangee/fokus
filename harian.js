@@ -8,9 +8,9 @@ const DEFAULT_CHECKLIST = [
   { id: 'ashar', name: 'Asr', type: 'sholat' },
   { id: 'maghrib', name: 'Maghrib', type: 'sholat' },
   { id: 'isya', name: 'Isha', type: 'sholat' },
-  { id: 'mandi-pagi', name: 'Morning shower', type: 'cek' },
+  { id: 'pagi', name: 'Morning', type: 'rutin', icon: '☀️' },
   { id: 'dhuha', name: 'Dhuha', type: 'cek' },
-  { id: 'malam', name: 'Night routine', type: 'pilihan', options: ['Shower', 'Wash face + brush teeth'] },
+  { id: 'malam-r', name: 'Night', type: 'rutin', icon: '🌙' },
   { id: 'tidur', name: 'In bed by 11 pm', type: 'cek' },
 ];
 const STATUS_SHOLAT = [
@@ -20,7 +20,25 @@ const STATUS_SHOLAT = [
   { v: 'lewat', label: 'Missed' },
 ];
 const NAMA_HARI = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-const TIPE_LABEL = { cek: 'Checkbox', pilihan: 'Choice', sholat: 'Prayer status' };
+const TIPE_LABEL = { cek: 'Checkbox', pilihan: 'Choice', sholat: 'Prayer status', rutin: 'Routine (shower, face, teeth)' };
+
+// Rutinitas pagi/malam: setiap bagian dicentang sendiri. Bagian "kit" mengurangi jatah alat gigi.
+const RUTIN_PARTS = [
+  { id: 'shower', name: 'Shower' },
+  { id: 'face', name: 'Wash face' },
+  { id: 'brush', name: 'Toothbrush', kit: true },
+  { id: 'tuft', name: 'One-tuft brush', kit: true },
+  { id: 'scraper', name: 'Tongue scraper', kit: true },
+  { id: 'paste', name: 'Toothpaste', kit: true },
+];
+// Jatah pemakaian tiap alat. Saldo awal: 16-31 Des 2026 dianggap 1x pakai per hari (16x).
+const KIT_START = '2027-01-01';
+const DEFAULT_KIT = [
+  { id: 'brush', name: 'Toothbrush', quota: 180 },
+  { id: 'tuft', name: 'One-tuft brush', quota: 90 },
+  { id: 'scraper', name: 'Tongue scraper', quota: 200 },
+  { id: 'paste', name: 'Toothpaste', quota: 443, ranOut: true },
+];
 
 let hDay = dayKey(new Date()); // hari yang sedang dilihat di tab Harian
 
@@ -31,6 +49,57 @@ function ensureChecklist() {
     save();
   }
   if (!S.daily) S.daily = {};
+  migrateRutin();
+  if (!S.kit) {
+    S.kit = DEFAULT_KIT.map((x) => ({ ...x, from: KIT_START, seed: 16, log: [] }));
+    save();
+  }
+}
+
+// Sekali saja: "Morning shower" & "Night routine" lama -> rutinitas Morning & Night.
+// Riwayat lama dipindahkan dan ditandai _old supaya hari-hari lama tetap dihitung selesai.
+function migrateRutin() {
+  if (S.rutinV) return;
+  const iPagi = S.checklist.findIndex((i) => i.id === 'mandi-pagi');
+  const iMalam = S.checklist.findIndex((i) => i.id === 'malam' && i.type === 'pilihan');
+  if (iPagi >= 0) S.checklist[iPagi] = { id: 'pagi', name: 'Morning', type: 'rutin', icon: '☀️' };
+  if (iMalam >= 0) S.checklist[iMalam] = { id: 'malam-r', name: 'Night', type: 'rutin', icon: '🌙' };
+  if (!S.checklist.some((i) => i.id === 'pagi')) S.checklist.push({ id: 'pagi', name: 'Morning', type: 'rutin', icon: '☀️' });
+  if (!S.checklist.some((i) => i.id === 'malam-r')) S.checklist.push({ id: 'malam-r', name: 'Night', type: 'rutin', icon: '🌙' });
+  for (const k of Object.keys(S.daily)) {
+    const d = S.daily[k];
+    if (d['mandi-pagi']) d.pagi = { shower: true, _old: true };
+    if (d.malam === 'Shower') d['malam-r'] = { shower: true, _old: true };
+    else if (d.malam) d['malam-r'] = { face: true, brush: true, _old: true };
+    delete d['mandi-pagi']; delete d.malam;
+  }
+  S.rutinV = 1;
+  save();
+}
+
+// ---------- Alat gigi ----------
+const kitOf = (id) => (S.kit || []).find((x) => x.id === id);
+function kitTicksOn(k, partId) {
+  return S.checklist.filter((i) => i.type === 'rutin').reduce((n, it) => n + (((getVal(k, it.id) || {})[partId]) ? 1 : 0), 0);
+}
+function kitUsed(kit) {
+  let n = kit.seed || 0;
+  for (const k of Object.keys(S.daily)) if (k >= kit.from) n += kitTicksOn(k, kit.id);
+  return n;
+}
+const kitLeft = (kit) => kit.quota - kitUsed(kit);
+// Ganti alat baru. Centang hari ini sebelum diganti tetap dihitung untuk alat lama.
+function kitReplace(kit, ranOut) {
+  const today = dayKey(new Date());
+  const used = kitUsed(kit);
+  let msg = `New ${kit.name.toLowerCase()} started ✓`;
+  if (ranOut && used >= 50) { kit.quota = used; msg = `Noted: that tube lasted ${used} uses. New estimate: ${used}.`; }
+  kit.log = kit.log || [];
+  kit.log.push({ t: Date.now(), used });
+  kit.from = today;
+  kit.seed = -kitTicksOn(today, kit.id);
+  save();
+  toast(msg, 4500);
 }
 
 // ---------- Helper data ----------
@@ -45,6 +114,7 @@ function setVal(k, id, v) {
 function isDone(item, k) {
   const v = getVal(k, item.id);
   if (item.type === 'sholat') return !!v && v !== 'lewat';
+  if (item.type === 'rutin') return !!v && !!(v.brush || v._old); // selesai = sudah sikat gigi
   return !!v;
 }
 function shiftDay(k, n) {
@@ -112,6 +182,22 @@ function renderHarian() {
   $('hRutin').innerHTML = rut.map((it) => {
     const v = getVal(hDay, it.id);
     const st = streakBadge(streakOf((k) => isDone(it, k)));
+    if (it.type === 'rutin') {
+      const val = v || {};
+      const chip = (p) => {
+        const kit = p.kit && kitOf(p.id);
+        const left = kit ? kitLeft(kit) : null;
+        const sub = kit ? `<small class="${left <= 0 ? 'out' : ''}">${left <= 0 ? `${left} left · replace` : `${left} left`}</small>` : '';
+        return `<button class="chip${val[p.id] ? ' on' : ''}" data-id="${it.id}" data-p="${p.id}"><i></i><span>${p.name}${sub}</span></button>`;
+      };
+      const n = RUTIN_PARTS.filter((p) => val[p.id]).length;
+      return `<div class="h-item">
+        <div class="h-row"><b>${it.icon ? it.icon + ' ' : ''}${esc(it.name)}</b><span class="meta">${n} of ${RUTIN_PARTS.length} ${st}</span></div>
+        <div class="chips">${RUTIN_PARTS.slice(0, 2).map(chip).join('')}</div>
+        <div class="chips-sub">Teeth</div>
+        <div class="chips">${RUTIN_PARTS.slice(2).map(chip).join('')}</div>
+      </div>`;
+    }
     if (it.type === 'cek') {
       return `<button class="h-item h-cek${v ? ' on' : ''}" data-id="${it.id}">
         <span class="box"></span><b>${esc(it.name)}</b>${st}</button>`;
@@ -131,6 +217,16 @@ function renderHarian() {
       renderHarian();
     };
   });
+  document.querySelectorAll('#tab-harian .chip').forEach((b) => {
+    b.onclick = () => {
+      const cur = { ...(getVal(hDay, b.dataset.id) || {}) };
+      delete cur._old; // hari lama yang diubah: pakai centang yang baru
+      if (cur[b.dataset.p]) delete cur[b.dataset.p]; else cur[b.dataset.p] = true;
+      setVal(hDay, b.dataset.id, Object.keys(cur).length ? cur : null);
+      renderHarian();
+    };
+  });
+  renderKit();
   document.querySelectorAll('#tab-harian .h-cek').forEach((b) => {
     b.onclick = () => {
       setVal(hDay, b.dataset.id, !getVal(hDay, b.dataset.id));
@@ -144,6 +240,31 @@ function renderHarian() {
 }
 $('hPrev').onclick = () => { hDay = shiftDay(hDay, -1); renderHarian(); };
 $('hNext').onclick = () => { hDay = shiftDay(hDay, 1); renderHarian(); };
+
+// Kartu "Dental kit": sisa jatah tiap alat
+function renderKit() {
+  const has = S.kit && S.checklist.some((i) => i.type === 'rutin');
+  $('hKitBox').style.display = has ? '' : 'none';
+  if (!has) return;
+  $('hKit').innerHTML = S.kit.map((kit) => {
+    const left = kitLeft(kit);
+    const pct = Math.max(0, Math.min(100, (left / kit.quota) * 100));
+    return `<div class="kit${left <= 0 ? ' out' : ''}"><div class="n"><b>${esc(kit.name)}</b>
+      <div class="bar"><div style="width:${pct}%"></div></div>
+      <div class="left">${left <= 0 ? `Used up${left < 0 ? ` (${-left} over)` : ''} · time to replace` : `${left} of ${kit.quota} uses left`}</div></div>
+      <button data-kit="${kit.id}">${kit.ranOut ? 'Ran out' : 'Replace'}</button></div>`;
+  }).join('');
+  $('hKit').querySelectorAll('[data-kit]').forEach((b) => {
+    b.onclick = () => {
+      const kit = kitOf(b.dataset.kit);
+      const q = kit.ranOut ? `Your ${kit.name.toLowerCase()} ran out? A new one starts counting from now.`
+        : `Replaced your ${kit.name.toLowerCase()} with a new one? It starts again at ${kit.quota} uses.`;
+      if (!confirm(q)) return;
+      kitReplace(kit, kit.ranOut);
+      renderHarian();
+    };
+  });
+}
 
 // 28 hari terakhir: makin hijau = makin lengkap
 function renderHeatmap(today) {
