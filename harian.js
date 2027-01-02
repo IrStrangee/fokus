@@ -188,14 +188,14 @@ function renderHarian() {
         const kit = p.kit && kitOf(p.id);
         const left = kit ? kitLeft(kit) : null;
         const sub = kit ? `<small class="${left <= 0 ? 'out' : ''}">${left <= 0 ? `${left} left · replace` : `${left} left`}</small>` : '';
-        return `<button class="chip${val[p.id] ? ' on' : ''}" data-id="${it.id}" data-p="${p.id}"><i></i><span>${p.name}${sub}</span></button>`;
+        return `<button class="rchip${val[p.id] ? ' on' : ''}" data-id="${it.id}" data-p="${p.id}"><i></i><span>${p.name}${sub}</span></button>`;
       };
       const n = RUTIN_PARTS.filter((p) => val[p.id]).length;
       return `<div class="h-item">
         <div class="h-row"><b>${it.icon ? it.icon + ' ' : ''}${esc(it.name)}</b><span class="meta">${n} of ${RUTIN_PARTS.length} ${st}</span></div>
-        <div class="chips">${RUTIN_PARTS.slice(0, 2).map(chip).join('')}</div>
-        <div class="chips-sub">Teeth</div>
-        <div class="chips">${RUTIN_PARTS.slice(2).map(chip).join('')}</div>
+        <div class="rchips">${RUTIN_PARTS.slice(0, 2).map(chip).join('')}</div>
+        <div class="rchips-sub">Teeth</div>
+        <div class="rchips">${RUTIN_PARTS.slice(2).map(chip).join('')}</div>
       </div>`;
     }
     if (it.type === 'cek') {
@@ -217,7 +217,7 @@ function renderHarian() {
       renderHarian();
     };
   });
-  document.querySelectorAll('#tab-harian .chip').forEach((b) => {
+  document.querySelectorAll('#tab-harian .rchip').forEach((b) => {
     b.onclick = () => {
       const cur = { ...(getVal(hDay, b.dataset.id) || {}) };
       delete cur._old; // hari lama yang diubah: pakai centang yang baru

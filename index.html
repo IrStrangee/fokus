@@ -54,6 +54,8 @@
       <button class="btn big primary" id="btnUrge">🌊 I need a minute</button>
       <button class="btn ghost" id="btnRelapse">I slipped</button>
 
+      <div class="card" id="cafCard"></div>
+
       <div class="card quote" id="quoteCard">
         <div class="quote-text" id="quoteText"></div>
         <div class="quote-by" id="quoteBy"></div>
@@ -189,6 +191,10 @@
       </label>
       <button class="btn primary" id="btnSaveSet">Save</button>
 
+      <h2>Caffeine</h2>
+      <label class="row"><span>I smoke<br><span class="meta">Smoking clears caffeine about twice as fast</span></span>
+        <input type="checkbox" id="cafSmoker"></label>
+
       <h2>Sync notes</h2>
       <div class="card" id="syncBox">
         <p class="hint" style="margin-top:0">Keep <b>What's on your mind</b> the same on your iPhone and MacBook. Only notes are synced, through a secret Gist on your GitHub. Everything else stays on this device.</p>
@@ -320,6 +326,18 @@
 
   <!-- ================= WHAT'S ON YOUR MIND ================= -->
   <button class="fab" id="fab" aria-label="Add a note">+<b id="fabCount" style="display:none">0</b></button>
+  <div class="overlay" id="ovCaf">
+    <div class="sheet">
+      <div class="sheet-head"><h3 id="cafSheetTitle">☕ What are you drinking?</h3><button class="icon-btn" id="cafClose">✕</button></div>
+      <div class="dg" id="cafMenu"></div>
+      <div class="line"><span>Started drinking</span><button class="linkb" id="cafWhen"></button></div>
+      <div class="line"><span>🚬 Cigarettes with this coffee</span>
+        <span class="step"><button id="cafSmokeMinus">−</button><b id="cafSmokeN">0</b><button id="cafSmokePlusSheet">＋</button></span></div>
+      <button class="btn primary" id="cafSave">Log it</button>
+      <button class="btn ghost" id="cafDel" style="display:none">Delete</button>
+    </div>
+  </div>
+
   <div class="overlay" id="ovMind">
     <div class="sheet mind">
       <div class="mind-head"><h1>💭 What's on your mind?</h1><button class="icon-btn" id="mindClose">✕</button></div>
@@ -360,6 +378,7 @@
   <script src="harian.js"></script>
   <script src="quran-meta.js"></script>
   <script src="quran.js"></script>
+  <script src="kafein.js"></script>
   <script src="notes.js"></script>
 </body>
 </html>
